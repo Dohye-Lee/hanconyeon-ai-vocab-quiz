@@ -1,0 +1,1482 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 이미지·영상·음성 핵심 용어 퀴즈</title>
+<meta name="description" content="한국AI콘텐츠연구소 · AI강사 이도혜 — AI 이미지·영상·음성 제작 핵심 용어를 그림과 모션 데모로 익히고 퀴즈로 확인하는 수업용 미니앱">
+<style>
+:root{
+  --bg:#090b10; --bg2:#0e1119; --card:#131722; --card2:#181d29; --line:rgba(255,255,255,.085);
+  --line2:rgba(255,255,255,.16);
+  --txt:#eef1f7; --txt2:#c3c9d8; --dim:#8d95a8;
+  --gold:#f6b73c; --gold2:#ffd479; --teal:#4fd1c5; --violet:#8b7dfa;
+  --ok:#3ad37f; --bad:#ff5e6d;
+  --r:16px; --shadow:0 18px 44px rgba(0,0,0,.45);
+  --safe: env(safe-area-inset-bottom, 0px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:dark; -webkit-text-size-adjust:100%}
+body{
+  margin:0; background:
+    radial-gradient(900px 520px at 12% -8%, rgba(139,125,250,.16), transparent 60%),
+    radial-gradient(760px 460px at 92% 0%, rgba(246,183,60,.13), transparent 62%),
+    linear-gradient(180deg,#090b10,#0a0d13 40%,#090b10);
+  background-attachment:fixed;
+  color:var(--txt); font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif;
+  line-height:1.55; letter-spacing:-.01em; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+img{max-width:100%; display:block}
+button{font-family:inherit; color:inherit; cursor:pointer}
+input{font-family:inherit}
+a{color:inherit}
+.wrap{width:100%; max-width:1280px; margin:0 auto; padding:0 18px}
+
+/* ---------- header ---------- */
+.top{padding:22px 0 0; position:relative}
+.brandline{display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:12.5px; color:var(--dim)}
+.brandmark{display:inline-flex; align-items:center; gap:7px; font-weight:800; color:var(--gold2); letter-spacing:0}
+.brandmark .dot{width:7px; height:7px; border-radius:50%; background:var(--gold); box-shadow:0 0 12px var(--gold)}
+.brandsep{opacity:.35}
+.hero{display:flex; flex-wrap:wrap; gap:14px 26px; align-items:flex-end; justify-content:space-between; padding:10px 0 16px}
+.hero h1{margin:0; font-size:clamp(24px,4.6vw,38px); line-height:1.18; font-weight:800; letter-spacing:-.035em}
+.hero h1 em{font-style:normal; background:linear-gradient(96deg,var(--gold2),#ff9d5c 55%,var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.hero p{margin:7px 0 0; color:var(--txt2); font-size:14px; max-width:56ch}
+.hero p b{color:var(--txt)}
+.hero-stats{display:flex; gap:10px; flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.045); border:1px solid var(--line); border-radius:13px; padding:8px 13px; min-width:92px}
+.stat b{display:block; font-size:19px; line-height:1.15; font-weight:800}
+.quizhead .stat{display:flex; align-items:baseline; gap:8px; padding:9px 14px}
+.quizhead .stat b{display:inline; font-size:20px}
+.quizhead .stat span{font-size:11px}
+.stat span{font-size:11.5px; color:var(--dim); white-space:nowrap}
+
+/* tabs */
+.tabs{display:none; gap:6px; padding:4px; background:rgba(255,255,255,.045); border:1px solid var(--line); border-radius:14px}
+.tabs button{background:none; border:0; padding:10px 16px; border-radius:10px; font-size:14px; font-weight:700; color:var(--dim); white-space:nowrap; transition:.18s}
+.tabs button[aria-selected="true"]{background:linear-gradient(180deg,rgba(246,183,60,.22),rgba(246,183,60,.1)); color:#ffe0a1; box-shadow:inset 0 0 0 1px rgba(246,183,60,.32)}
+
+/* ---------- toolbar ---------- */
+.gtool{position:sticky; top:0; z-index:30; padding:10px 0; margin-top:2px;
+  background:linear-gradient(180deg,rgba(9,11,16,.96),rgba(9,11,16,.86) 70%,rgba(9,11,16,0));
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px)}
+.gtool-in{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.search{position:relative; flex:1 1 220px; min-width:170px; max-width:400px}
+.search input{width:100%; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:11px 12px 11px 36px; color:var(--txt); font-size:14px; outline:none; transition:.18s}
+.search input:focus{border-color:rgba(246,183,60,.55); box-shadow:0 0 0 3px rgba(246,183,60,.12)}
+.search input::placeholder{color:#6d7688}
+.search::before{content:"⌕"; position:absolute; left:12px; top:50%; transform:translateY(-52%); font-size:17px; color:var(--dim)}
+.chips{display:flex; gap:6px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none; -webkit-overflow-scrolling:touch; flex:1 1 auto; min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.chip{background:var(--card); border:1px solid var(--line); color:var(--txt2); border-radius:999px; padding:8px 13px; font-size:12.5px; font-weight:700; white-space:nowrap; transition:.16s}
+.chip b{font-weight:800; color:var(--dim); font-size:11px; margin-left:4px}
+.chip[aria-pressed="true"]{background:linear-gradient(180deg,#2a2213,#241d10); border-color:rgba(246,183,60,.5); color:#ffdda0}
+.chip[aria-pressed="true"] b{color:#c9a25a}
+.progress-mini{display:flex; align-items:center; gap:9px; font-size:12px; color:var(--dim); white-space:nowrap}
+.pbar{width:88px; height:6px; border-radius:99px; background:rgba(255,255,255,.09); overflow:hidden}
+.pbar i{display:block; height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,var(--gold),#ff9d5c); transition:width .35s ease}
+
+/* ---------- glossary cards ---------- */
+.grid{display:grid; gap:16px; grid-template-columns:1fr; padding:6px 0 26px}
+.card{background:linear-gradient(180deg,var(--card),#10141d); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; display:flex; flex-direction:column; transition:.2s; position:relative}
+.card:hover{border-color:var(--line2); transform:translateY(-2px)}
+.card .media{position:relative; background:#07090d; border-bottom:1px solid var(--line)}
+.card .media > img{width:100%; height:auto; aspect-ratio:16/9; object-fit:cover}
+.card .body{padding:13px 15px 14px; display:flex; flex-direction:column; gap:8px; flex:1}
+.card-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.badge{font-size:10.5px; font-weight:800; letter-spacing:.02em; padding:3px 8px; border-radius:6px; border:1px solid}
+.badge.shot{color:#9fd8ff; border-color:rgba(84,170,255,.35); background:rgba(84,170,255,.12)}
+.badge.light{color:#ffd08a; border-color:rgba(246,183,60,.35); background:rgba(246,183,60,.12)}
+.badge.camera{color:#c8bdff; border-color:rgba(139,125,250,.4); background:rgba(139,125,250,.13)}
+.badge.audio{color:#96f0d8; border-color:rgba(79,209,197,.35); background:rgba(79,209,197,.12)}
+.watched{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; color:var(--dim); cursor:pointer; user-select:none; padding:3px 6px; border-radius:8px; border:1px solid transparent}
+.watched input{appearance:none; -webkit-appearance:none; width:16px; height:16px; margin:0; border:1.5px solid #48506227; border-color:#4a5366; border-radius:5px; background:transparent; position:relative; cursor:pointer; transition:.16s}
+.watched input:checked{background:linear-gradient(180deg,var(--ok),#22b366); border-color:transparent}
+.watched input:checked::after{content:"✓"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:900; color:#04170c}
+.watched input:checked + span{color:#8ee9b4}
+.card h3{margin:0; font-size:17px; font-weight:800; letter-spacing:-.02em; display:flex; align-items:baseline; gap:7px; flex-wrap:wrap}
+.card h3 span{font-size:11.5px; font-weight:700; color:var(--dim); letter-spacing:.02em; text-transform:none}
+.card p{margin:0; font-size:13px; color:var(--txt2); line-height:1.6}
+.prompt{display:flex; align-items:flex-start; gap:6px; margin-top:auto; padding-top:4px}
+.prompt code{flex:1; font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; line-height:1.5; color:#ffd9a0; background:rgba(246,183,60,.07); border:1px dashed rgba(246,183,60,.26); border-radius:9px; padding:7px 9px; word-break:break-word}
+.iconbtn{flex:0 0 auto; background:rgba(255,255,255,.06); border:1px solid var(--line); color:var(--txt2); border-radius:9px; padding:7px 9px; font-size:11px; font-weight:700; transition:.16s}
+.iconbtn:hover{background:rgba(246,183,60,.16); border-color:rgba(246,183,60,.45); color:#ffe0a1}
+.empty{grid-column:1/-1; text-align:center; color:var(--dim); padding:44px 10px; font-size:14px}
+
+/* ---------- demo shell ---------- */
+.demo{position:relative; aspect-ratio:16/9; overflow:hidden; background:#05070b; isolation:isolate; user-select:none}
+.demo .frame{position:absolute; inset:0; perspective:760px; perspective-origin:50% 50%}
+.demo .world{position:absolute; inset:0; transform-style:preserve-3d; will-change:transform}
+.demo .layer{position:absolute; inset:0; transform-style:preserve-3d; pointer-events:none}
+.demo .sky{position:absolute; left:-30%; right:-30%; top:-30%; bottom:-30%; transform:translateZ(-640px) scale(2.9);
+  background-image:
+    radial-gradient(1.6px 1.6px at 18% 22%, rgba(255,255,255,.85), transparent 60%),
+    radial-gradient(1.2px 1.2px at 31% 14%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1.8px 1.8px at 44% 27%, rgba(255,236,205,.8), transparent 60%),
+    radial-gradient(1.1px 1.1px at 56% 17%, rgba(255,255,255,.65), transparent 60%),
+    radial-gradient(1.5px 1.5px at 67% 30%, rgba(255,255,255,.8), transparent 60%),
+    radial-gradient(1.2px 1.2px at 79% 19%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1.7px 1.7px at 90% 28%, rgba(255,246,224,.8), transparent 60%),
+    radial-gradient(1.2px 1.2px at 12% 38%, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(1.1px 1.1px at 38% 43%, rgba(255,255,255,.55), transparent 60%),
+    radial-gradient(1.4px 1.4px at 72% 44%, rgba(255,255,255,.65), transparent 60%),
+    radial-gradient(60% 34% at 50% 84%, rgba(255,168,110,.55), transparent 70%),
+    linear-gradient(180deg,#0b0e2b 0%,#261a4a 32%,#6f2f53 58%,#c95f49 78%,#f0a05a 92%)}
+.demo .sun{position:absolute; left:22%; top:26%; width:8%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#fff8e0 0%,#ffe2a6 38%,rgba(255,175,110,.34) 62%,transparent 71%); filter:blur(.4px)}
+.demo .stars{position:absolute; left:-10%; right:-10%; top:-10%; height:70%; transform:translateZ(-600px) scale(2.6); opacity:.7;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 28% 8%, #fff, transparent),
+    radial-gradient(1.6px 1.6px at 44% 22%, #ffe9c9, transparent),
+    radial-gradient(1px 1px at 57% 12%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 68% 26%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 81% 14%, #fff, transparent),
+    radial-gradient(1px 1px at 92% 24%, #fff, transparent),
+    radial-gradient(1.3px 1.3px at 8% 34%, #fff, transparent),
+    radial-gradient(1px 1px at 36% 38%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 74% 40%, #fff, transparent)}
+.demo .skyline{position:absolute; left:-9%; right:-9%; bottom:26.5%; height:42%}
+.demo .skyline svg{width:100%; height:100%; display:block}
+.demo .water{position:absolute; left:-10%; right:-10%; bottom:-3%; height:27%;
+  background:linear-gradient(180deg,rgba(255,186,126,.5) 0%,rgba(96,52,80,.9) 20%,#241733 48%,#0c0916 82%,#05040a 100%)}
+.demo .water::after{content:""; position:absolute; inset:0;
+  background:repeating-linear-gradient(180deg,rgba(255,220,175,.20) 0 1px,transparent 1px 6px);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 78%); mask-image:linear-gradient(180deg,#000 0%,transparent 78%)}
+.demo .hero{position:absolute; left:50%; bottom:7%; width:3.6%; transform:translateX(-50%) translateZ(150px)}
+.demo .hero svg{width:100%; height:auto; display:block; filter:drop-shadow(0 3px 10px rgba(0,0,0,.5))}
+.demo .shore{position:absolute; left:-20%; right:-20%; bottom:-8%; height:18%;
+  background:linear-gradient(180deg,rgba(6,5,12,.55) 0%,#070510 34%,#04030a 100%)}
+.demo .shore::before{content:""; position:absolute; left:0; right:0; top:0; height:1.5px; background:rgba(255,190,130,.30)}
+.demo .water::before{content:""; position:absolute; inset:0 0 30% 0; opacity:.55;
+  background:repeating-linear-gradient(90deg,rgba(255,180,110,.30) 0 2px,transparent 2px 17px);
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 80%); mask-image:linear-gradient(180deg,#000,transparent 80%)}
+.demo .bokehfg{position:absolute; inset:0}
+.demo .bokehfg i{position:absolute; border-radius:50%; background:radial-gradient(circle,rgba(255,205,140,.5),rgba(255,150,90,.12) 60%,transparent 72%); filter:blur(5px)}
+.demo .layer.far{transform:translateZ(-240px) scale(1.6)}
+.demo .layer.mid{transform:translateZ(-100px) scale(1.24)}
+.demo .layer.fg{transform:translateZ(130px) scale(1.12)}
+.demo .hud{position:absolute; inset:0; pointer-events:none; z-index:5}
+.demo .hud::before,.demo .hud::after{content:""; position:absolute; width:16px; height:16px; border:1.5px solid rgba(255,255,255,.4)}
+.demo .hud::before{left:10px; top:10px; border-right:0; border-bottom:0}
+.demo .hud::after{right:10px; bottom:10px; border-left:0; border-top:0}
+.demo .tag{position:absolute; left:12px; top:12px; z-index:6; font-size:10px; font-weight:800; letter-spacing:.08em; color:#0b0d12; background:rgba(255,226,170,.92); border-radius:6px; padding:3px 7px; text-transform:uppercase}
+.demo .tag.plain{background:rgba(8,10,15,.62); color:#e6d9c3; border:1px solid rgba(255,255,255,.22); backdrop-filter:blur(4px)}
+.demo .play{position:absolute; right:10px; bottom:10px; z-index:7; width:30px; height:30px; border-radius:50%; border:1px solid rgba(255,255,255,.28); background:rgba(7,9,13,.6); color:#fff; font-size:11px; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); transition:.16s}
+.demo .play:hover{background:rgba(246,183,60,.9); color:#0b0d12; border-color:transparent}
+.demo .cap{position:absolute; left:12px; bottom:12px; z-index:6; font-size:10.5px; color:#e8dcc8; background:rgba(7,9,13,.55); border:1px solid rgba(255,255,255,.14); border-radius:7px; padding:3px 8px; backdrop-filter:blur(4px); max-width:70%}
+.demo.off *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.demo .world,.demo .anim{animation-duration:12s!important}}
+
+/* --- camera demos --- */
+.photoscene{position:absolute; inset:0; overflow:hidden; background:#05070b}
+.photoscene .bg{position:absolute; left:-25%; top:-25%; width:150%; height:150%; max-width:none; max-height:none; object-fit:cover; will-change:transform; transform-origin:50% 50%}
+.photoscene .haze{position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 60%,rgba(255,196,140,.12),transparent 62%)}
+.photoscene .vig{position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(115% 85% at 50% 50%,transparent 52%,rgba(3,4,8,.6) 100%)}
+.photoscene .fore{position:absolute; left:-12%; right:-12%; bottom:-8%; height:34%; transform-origin:50% 100%;
+  background:linear-gradient(180deg,rgba(6,7,11,0) 0%,rgba(6,7,11,.86) 42%,#04060a 100%);
+  clip-path:polygon(0 100%,0 64%,16% 54%,34% 70%,52% 52%,70% 68%,86% 56%,100% 68%,100% 100%)}
+@keyframes photoPan{0%{transform:translateX(-5%) scale(1.18)}100%{transform:translateX(5%) scale(1.18)}}
+.demo[data-demo="pan"] .bg{animation:photoPan 7s ease-in-out infinite alternate}
+@keyframes photoTilt{0%{transform:translateY(4.5%) scale(1.22)}100%{transform:translateY(-4.5%) scale(1.22)}}
+.demo[data-demo="tilt"] .bg{animation:photoTilt 6.6s ease-in-out infinite alternate}
+@keyframes photoZoom{0%{transform:scale(1)}55%{transform:scale(1.6)}100%{transform:scale(1)}}
+.demo[data-demo="zoom"] .bg{animation:photoZoom 6.6s cubic-bezier(.45,0,.3,1) infinite}
+@keyframes photoDolly{0%{transform:scale(1.02)}100%{transform:scale(1.38)}}
+@keyframes foreDolly{0%{transform:scale(1)}100%{transform:scale(2.2)}}
+.demo[data-demo="dolly"] .bg{animation:photoDolly 7.2s ease-in-out infinite alternate}
+.demo[data-demo="dolly"] .fore{animation:foreDolly 7.2s ease-in-out infinite alternate}
+@keyframes photoDrone{0%{transform:scale(1.55) translateY(-5%) rotate(3.5deg)}100%{transform:scale(1.02) translateY(4%) rotate(-1deg)}}
+.demo[data-demo="drone"] .bg{animation:photoDrone 5.2s cubic-bezier(.4,.1,.6,.9) infinite alternate}
+@keyframes orbitMove{0%{transform:rotateY(-19deg) scale(1.5)}100%{transform:rotateY(19deg) scale(1.5)}}
+.demo[data-demo="orbit"] .world{animation:orbitMove 7.5s ease-in-out infinite alternate}
+.demo[data-demo="orbit"] .hero{transform:translateX(-50%) translateZ(150px)}
+@keyframes sunDrift{0%{transform:translate(-110%,-50%)}100%{transform:translate(-90%,-50%)}}
+.demo[data-demo="orbit"] .sun{animation:sunDrift 7.5s ease-in-out infinite alternate}
+.demo .speed{position:absolute; inset:0; z-index:4; opacity:0}
+.demo .speed i{position:absolute; left:0; right:0; height:1.5px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent); border-radius:2px}
+
+/* POV */
+.povscene{position:absolute; inset:0; overflow:hidden;
+  background:linear-gradient(180deg,#151b36 0%,#4a2a52 30%,#b1544f 42%,#ef9354 46%,#2b2334 46.4%,#20222c 72%,#191b23 100%);
+  animation:povBob 2.4s ease-in-out infinite alternate}
+@keyframes povBob{0%{transform:rotate(-.55deg) translateY(-.5%) scale(1.02)}100%{transform:rotate(.55deg) translateY(.5%) scale(1.02)}}
+.povscene .hills{position:absolute; left:-2%; right:-2%; top:26%; height:21%}
+.povscene .hills svg{width:100%; height:100%; display:block}
+.povscene .road{position:absolute; left:0; right:0; top:46.2%; bottom:0;
+  background:linear-gradient(180deg,#454b5c 0%,#2a2e39 45%,#1c1f27 100%);
+  clip-path:polygon(44% 0,56% 0,97% 100%,3% 100%)}
+.povscene .edge{position:absolute; top:46.2%; bottom:0; left:50%; width:0; height:0}
+.povscene .dash{position:absolute; left:50%; width:1.5%; height:6%; border-radius:2px;
+  background:linear-gradient(180deg,#ffe9b0,#e6c074); transform:translateX(-50%); opacity:0;
+  animation:dashRun 2.2s linear infinite}
+@keyframes dashRun{
+  0%{top:46.5%; height:1.2%; opacity:0; transform:translateX(-50%) scaleX(.45)}
+  12%{opacity:.95}
+  75%{opacity:.95}
+  100%{top:97%; height:10%; opacity:0; transform:translateX(-50%) scaleX(1.5)}
+}
+.povscene .pole{position:absolute; bottom:0; width:1%; height:34%; background:linear-gradient(180deg,#0f1219,#232a38); opacity:.85; border-radius:2px 2px 0 0}
+.povscene .pole.l{left:17%} .povscene .pole.r{right:16%; height:40%}
+.povscene .vg{position:absolute; inset:0; background:radial-gradient(120% 80% at 50% 55%, transparent 40%, rgba(5,6,10,.55) 100%)}
+.povscene .hint{position:absolute; left:50%; top:12%; transform:translateX(-50%); font-size:9.5px; color:rgba(255,255,255,.86); letter-spacing:.12em; font-weight:800; white-space:nowrap}
+
+/* aspect ratio */
+.aspectdemo{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:4%; padding:8% 5%; background:radial-gradient(circle at 50% 30%,#1c2233,#0a0d14)}
+.aspectdemo .ar{display:flex; flex-direction:column; align-items:center; gap:6px; flex:1 1 0; max-width:33%}
+.aspectdemo .box{width:100%; border:1.5px solid rgba(246,183,60,.45); border-radius:6px; background:
+  linear-gradient(160deg,#2a3350 0%,#4a3358 45%,#d1734a 100%); position:relative; overflow:hidden; box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.aspectdemo .box::after{content:""; position:absolute; left:18%; right:18%; bottom:14%; height:26%; background:rgba(10,12,18,.55); border-radius:50% 50% 0 0/80% 80% 0 0}
+.aspectdemo .box::before{content:""; position:absolute; left:50%; top:30%; width:14%; aspect-ratio:1; transform:translateX(-50%); border-radius:50%; background:rgba(255,236,190,.9); filter:blur(1px)}
+.aspectdemo .r169{aspect-ratio:16/9} .aspectdemo .r916{aspect-ratio:9/16; max-width:48%} .aspectdemo .r11{aspect-ratio:1/1}
+.aspectdemo .lbl{font-size:10px; font-weight:800; color:#ffdda0; letter-spacing:.02em; text-align:center; line-height:1.3}
+.aspectdemo .lbl small{display:block; font-size:9px; color:#98a0b3; font-weight:600}
+
+/* negative prompt demo */
+.negdemo{position:absolute; inset:0; display:flex; align-items:center; gap:10px; padding:14px 16px; background:radial-gradient(circle at 30% 20%,#1b2030,#0a0d14)}
+.negdemo .col{flex:1; min-width:0}
+.negdemo .col h4{margin:0 0 6px; font-size:10px; letter-spacing:.08em; color:#98a0b3; font-weight:800}
+.negdemo .col.now h4{color:#7fe3c0} .negdemo .col.no h4{color:#ff9aa4}
+.negdemo code{display:block; font-family:"JetBrains Mono",ui-monospace,monospace; font-size:9.5px; line-height:1.5; color:#e7ecf7; background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:8px; padding:7px 8px}
+.negdemo .x{font-size:16px; color:#66708a; font-weight:800}
+.negdemo .chipstrike{display:flex; flex-wrap:wrap; gap:4px; margin-top:6px}
+.negdemo .st{font-size:9px; padding:2px 6px; border-radius:5px; color:#ffaab1; border:1px solid rgba(255,94,109,.35); background:rgba(255,94,109,.1); position:relative; animation:reject 4s ease-in-out infinite}
+.negdemo .st.keep{color:#8ee9b4;border-color:rgba(58,211,127,.4);background:rgba(58,211,127,.1);animation:none}
+.negdemo .st.keep::after{display:none}
+.negdemo .st::after{content:""; position:absolute; left:2px; right:2px; top:50%; height:1px; background:#ff5e6d; transform:scaleX(0); transform-origin:left; animation:strike 4s ease-in-out infinite}
+@keyframes reject{0%,55%{opacity:1}70%{opacity:.35}80%,100%{opacity:1}}
+@keyframes strike{0%,40%{transform:scaleX(0)}55%,100%{transform:scaleX(1)}}
+
+/* i2v */
+.i2vdemo{position:absolute; inset:0; display:flex; background:#05070b}
+.i2vdemo .half{position:relative; flex:1; overflow:hidden}
+.i2vdemo .half img{width:100%; height:100%; object-fit:cover}
+.i2vdemo .half.still img{filter:saturate(.85) brightness(.85)}
+.i2vdemo .half.motion{border-left:1px solid rgba(255,255,255,.16)}
+.i2vdemo .half.motion img{animation:kenburns 6s ease-in-out infinite alternate}
+@keyframes kenburns{0%{transform:scale(1.02) translate(0,0)}100%{transform:scale(1.16) translate(-2%,-2%)}}
+.i2vdemo .lbl{position:absolute; left:7px; bottom:7px; font-size:9px; font-weight:800; padding:2px 6px; border-radius:5px; background:rgba(5,7,11,.7); border:1px solid rgba(255,255,255,.18); color:#e8dcc8}
+.i2vdemo .half.motion .lbl{color:#0b0d12; background:rgba(255,214,150,.92); border-color:transparent}
+.i2vdemo .mid-arrow{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:4; width:26px; height:26px; border-radius:50%; background:rgba(7,9,13,.8); border:1px solid rgba(255,255,255,.3); display:flex; align-items:center; justify-content:center; font-size:12px; color:#ffd79a}
+.i2vdemo .scrub{position:absolute; left:0; right:0; bottom:0; height:3px; background:rgba(255,255,255,.14); z-index:3}
+.i2vdemo .scrub i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--gold),#ff9d5c); animation:scrubRun 6s linear infinite}
+@keyframes scrubRun{0%{width:0}100%{width:100%}}
+.i2vdemo .fr{position:absolute; right:7px; top:7px; font-size:9px; font-family:"JetBrains Mono",monospace; color:#cfe9ff; background:rgba(5,7,11,.65); padding:2px 6px; border-radius:5px; border:1px solid rgba(255,255,255,.16); z-index:4}
+
+/* fps */
+.fpsdemo{position:absolute; inset:0; padding:9% 6%; display:flex; flex-direction:column; justify-content:center; gap:7%; background:radial-gradient(circle at 50% 0%,#171d2b,#0a0d14)}
+.fpsdemo .row{display:flex; align-items:center; gap:9px}
+.fpsdemo .row b{flex:0 0 74px; font-size:9.5px; color:#aeb7ca; font-weight:800; letter-spacing:.02em}
+.fpsdemo .lane{position:relative; flex:1; height:22px; border-radius:99px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); overflow:hidden}
+.fpsdemo .ball{position:absolute; top:50%; left:3px; width:16px; height:16px; margin-top:-8px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff2c8,#f6b73c 60%,#c9842a); box-shadow:0 0 12px rgba(246,183,60,.55); animation:run 2.4s linear infinite alternate}
+.fpsdemo .step .ball{animation-timing-function:steps(8,end)}
+.fpsdemo .blur .ball{filter:blur(3.5px); box-shadow:0 0 22px rgba(246,183,60,.35)}
+@keyframes run{0%{transform:translateX(0)}100%{transform:translateX(calc(100% * var(--w,1) - 0px))}}
+.fpsdemo .lane{--w:1}
+.fpsdemo .lane .ball{animation-name:run2}
+@keyframes run2{0%{left:3px}100%{left:calc(100% - 19px)}}
+.fpsdemo .note{position:absolute; right:6px; top:6px; font-size:8.5px; color:#8d95a8}
+
+/* audio demos */
+.audiodemo{position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; gap:10px; padding:12px 16px; background:radial-gradient(circle at 50% 0%,#151b28,#080a10)}
+.audiodemo .line{font-size:10.5px; color:#c3c9d8; line-height:1.5; display:flex; align-items:center; gap:7px}
+.audiodemo .line .k{font-size:9px; font-weight:800; letter-spacing:.06em; color:#0b0d12; background:var(--gold); padding:2px 6px; border-radius:4px}
+.wave{display:flex; align-items:center; gap:2px; height:44px; width:100%; overflow:hidden}
+.wave i{flex:1 1 0; min-width:1.5px; border-radius:99px; background:linear-gradient(180deg,#ffd48a,#f6b73c); height:20%; transform-origin:center; animation:barPulse 1.1s ease-in-out infinite alternate; opacity:.9}
+.wave.alt i{background:linear-gradient(180deg,#8be6d6,#4fd1c5)}
+.wave.quiet i{background:linear-gradient(180deg,#b9aefc,#8b7dfa)}
+@keyframes barPulse{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}
+.audiodemo .row2{display:flex; align-items:center; gap:8px; font-size:9px; color:#8d95a8}
+.audiodemo .dot{width:6px; height:6px; border-radius:50%; background:#ff5e6d; box-shadow:0 0 8px #ff5e6d; animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.cloneface{display:flex; align-items:center; gap:8px; justify-content:center}
+.cloneface .who{display:flex; flex-direction:column; gap:2px; align-items:center; font-size:8.5px; color:#98a0b3; font-weight:700}
+.cloneface .fp{width:26px; height:26px; border-radius:50%; border:1.5px solid rgba(79,209,197,.5); display:flex; align-items:center; justify-content:center; color:#7fe3c0; font-size:12px}
+.cloneface .badge2{font-size:8.5px; font-weight:800; color:#0b0d12; background:#7fe3c0; padding:2px 6px; border-radius:99px; animation:pop 2.4s ease-in-out infinite}
+@keyframes pop{0%,80%{transform:scale(1)}88%{transform:scale(1.12)}100%{transform:scale(1)}}
+.face{width:78px; height:78px; flex:0 0 auto}
+.face .mouth{transform-box:fill-box; transform-origin:50% 50%; animation:talk .62s ease-in-out infinite}
+@keyframes talk{0%,100%{transform:scaleY(.75)}25%{transform:scaleY(2.4)}50%{transform:scaleY(1.1)}75%{transform:scaleY(3)}}
+.lipsync .body-row{display:flex; align-items:center; gap:12px}
+.lipsync .wave{height:40px}
+.sfx{display:flex; gap:8px; justify-content:center; align-items:center; height:100%}
+.sfx .item{position:relative; display:flex; flex-direction:column; align-items:center; gap:5px; flex:1}
+.sfx .ring{width:100%; max-width:64px; aspect-ratio:1; border-radius:50%; border:1.5px solid rgba(246,183,60,.5); display:flex; align-items:center; justify-content:center; position:relative; color:#ffd79a; font-size:15px; background:rgba(246,183,60,.07)}
+.sfx .ring::after{content:""; position:absolute; inset:-6px; border-radius:50%; border:1px solid rgba(246,183,60,.35); animation:ring 2.2s ease-out infinite}
+.sfx .item:nth-child(2) .ring{border-color:rgba(139,125,250,.55); color:#c9bfff; background:rgba(139,125,250,.08)}
+.sfx .item:nth-child(2) .ring::after{border-color:rgba(139,125,250,.4); animation-delay:.7s}
+.sfx .item:nth-child(3) .ring{border-color:rgba(79,209,197,.55); color:#a6f2e2; background:rgba(79,209,197,.08)}
+.sfx .item:nth-child(3) .ring::after{border-color:rgba(79,209,197,.4); animation-delay:1.4s}
+@keyframes ring{0%{transform:scale(.85); opacity:.8}80%{transform:scale(1.35); opacity:0}100%{opacity:0}}
+.sfx .nm{font-size:8.5px; color:#98a0b3; font-weight:700}
+.paced{display:flex; flex-direction:column; gap:8px; width:100%}
+.paced .seg{display:flex; align-items:flex-end; gap:2px; height:34px; position:relative}
+.paced .gap{flex:0 0 30px; height:34px; display:flex; align-items:center; justify-content:center; border-left:1px dashed rgba(255,94,109,.5); border-right:1px dashed rgba(255,94,109,.5); color:#ff9aa4; font-size:8px; font-weight:800; background:rgba(255,94,109,.05)}
+.paced .head{position:absolute; top:-4px; bottom:-4px; width:2px; background:#fff; box-shadow:0 0 10px #fff; left:0; animation:playhead 6s linear infinite}
+@keyframes playhead{0%{left:0}45%{left:42%}52%{left:42%}58%{left:48%}100%{left:100%}}
+.paced .labels{display:flex; gap:2px; font-size:8px; color:#8d95a8}
+
+/* ---------- quiz ---------- */
+.quizhead{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px 0 14px; flex-wrap:wrap}
+.quizhead h2{margin:0; font-size:20px; font-weight:800; letter-spacing:-.03em}
+.quizhead p{margin:3px 0 0; font-size:12.5px; color:var(--dim)}
+.modes{display:grid; gap:14px; grid-template-columns:1fr; padding-bottom:26px}
+.mode{position:relative; text-align:left; background:linear-gradient(160deg,var(--card2),#0f131c); border:1px solid var(--line); border-radius:18px; padding:18px; display:flex; flex-direction:column; gap:8px; transition:.2s; overflow:hidden}
+.mode::after{content:""; position:absolute; right:-30px; top:-30px; width:120px; height:120px; border-radius:50%; background:radial-gradient(circle,rgba(246,183,60,.18),transparent 70%)}
+.mode.b::after{background:radial-gradient(circle,rgba(139,125,250,.22),transparent 70%)}
+.mode:hover{border-color:rgba(246,183,60,.4)}
+.mode h3{margin:0; font-size:17px; font-weight:800; display:flex; align-items:center; gap:8px}
+.mode .k{font-size:10px; font-weight:800; padding:2px 7px; border-radius:6px; background:rgba(255,255,255,.08); color:var(--txt2); letter-spacing:.04em}
+.mode p{margin:0; font-size:13px; color:var(--txt2); line-height:1.6}
+.mode ul{margin:2px 0 0; padding-left:17px; font-size:12px; color:var(--dim); line-height:1.7}
+.mode .go{margin-top:auto; padding-top:10px; display:flex; align-items:center; justify-content:space-between; gap:10px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; border-radius:12px; border:1px solid transparent; padding:11px 16px; font-size:14px; font-weight:800; transition:.16s; background:rgba(255,255,255,.07); color:var(--txt)}
+.btn:hover{background:rgba(255,255,255,.12)}
+.btn.gold{background:linear-gradient(180deg,#ffcf7a,#f6b73c); color:#241703; box-shadow:0 8px 20px rgba(246,183,60,.22)}
+.btn.gold:hover{filter:brightness(1.06)}
+.btn.violet{background:linear-gradient(180deg,#a99cff,#8b7dfa); color:#100b2e; box-shadow:0 8px 20px rgba(139,125,250,.22)}
+.btn.ghost{background:transparent; border-color:var(--line2); color:var(--txt2)}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.catpick{display:flex; gap:6px; flex-wrap:wrap; margin-top:2px}
+
+/* playing */
+.qbar{display:flex; align-items:center; gap:10px; padding:4px 0 12px; flex-wrap:wrap}
+.qbar .num{font-size:13px; font-weight:800; color:var(--gold2); white-space:nowrap}
+.qbar .track{flex:1 1 120px; height:6px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden; min-width:80px}
+.qbar .track i{display:block; height:100%; background:linear-gradient(90deg,var(--gold),#ff9d5c); transition:width .3s}
+.qbar .scorepill{font-size:12px; font-weight:800; color:#0b0d12; background:linear-gradient(180deg,#ffe0a1,#f6b73c); padding:4px 10px; border-radius:99px; white-space:nowrap}
+.qbar .combo{font-size:12px; font-weight:800; color:#c9bfff; background:rgba(139,125,250,.16); border:1px solid rgba(139,125,250,.35); padding:3px 9px; border-radius:99px; white-space:nowrap; opacity:0; transition:.2s}
+.qbar .combo.on{opacity:1}
+.qclose{margin-left:auto; background:rgba(255,255,255,.06); border:1px solid var(--line); width:32px; height:32px; border-radius:9px; font-size:14px; color:var(--txt2)}
+.qmedia{border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#05070b; box-shadow:var(--shadow)}
+.qmedia > img{width:100%; height:auto; aspect-ratio:16/9; object-fit:cover}
+.qask{font-size:15px; font-weight:800; margin:14px 0 10px; letter-spacing:-.02em}
+.qask small{display:block; font-size:11.5px; color:var(--dim); font-weight:600; margin-top:3px; letter-spacing:0}
+.answers{display:grid; gap:9px; grid-template-columns:1fr; padding-bottom:6px}
+.ans{display:flex; align-items:center; gap:10px; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:13px; padding:13px 14px; font-size:14.5px; font-weight:700; transition:.15s; position:relative}
+.ans:hover:not(:disabled){border-color:rgba(246,183,60,.45); background:#1a1f2b}
+.ans .ltr{width:24px; height:24px; flex:0 0 auto; border-radius:7px; background:rgba(255,255,255,.07); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:var(--dim)}
+.ans.right{border-color:rgba(58,211,127,.6); background:rgba(58,211,127,.14)}
+.ans.right .ltr{background:var(--ok); color:#04170c}
+.ans.wrong{border-color:rgba(255,94,109,.55); background:rgba(255,94,109,.12)}
+.ans.wrong .ltr{background:var(--bad); color:#240307}
+.ans:disabled{cursor:default}
+.fb{margin-top:12px; border-radius:14px; padding:14px; border:1px solid; animation:fbIn .22s ease-out}
+@keyframes fbIn{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+.fb.ok{border-color:rgba(58,211,127,.45); background:rgba(58,211,127,.1)}
+.fb.no{border-color:rgba(255,94,109,.45); background:rgba(255,94,109,.09)}
+.fb .fbt{font-size:15px; font-weight:800; display:flex; align-items:center; gap:8px}
+.fb.ok .fbt{color:#8ee9b4} .fb.no .fbt{color:#ffaab1}
+.fb .fbd{font-size:13px; color:var(--txt2); margin:5px 0 0; line-height:1.6}
+.fb .fbd b{color:#ffe0a1}
+.fb .fbacts{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap}
+.qfoot{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap}
+
+/* results */
+.result{text-align:center; padding:10px 0 26px}
+.result .big{font-size:56px; font-weight:900; letter-spacing:-.05em; line-height:1; background:linear-gradient(180deg,#fff0c9,#f6b73c); -webkit-background-clip:text; background-clip:text; color:transparent}
+.result .cap2{font-size:13px; color:var(--dim); margin-top:6px}
+.result .stats3{display:flex; justify-content:center; gap:10px; margin:18px 0; flex-wrap:wrap}
+.result .stats3 div{background:var(--card); border:1px solid var(--line); border-radius:13px; padding:10px 16px; min-width:88px}
+.result .stats3 b{display:block; font-size:20px; font-weight:800}
+.result .stats3 span{font-size:11px; color:var(--dim)}
+.review{text-align:left; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin-top:6px}
+.review h4{margin:0 0 10px; font-size:13px; color:#ffaab1; font-weight:800; display:flex; align-items:center; gap:6px}
+.review ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+.review li{font-size:12.5px; color:var(--txt2); line-height:1.55; padding-left:14px; position:relative}
+.review li::before{content:""; position:absolute; left:0; top:7px; width:5px; height:5px; border-radius:50%; background:var(--bad)}
+.review li b{color:var(--txt); font-size:13px}
+.review li em{font-style:normal; color:#ffd9a0; font-size:11.5px; display:block; margin-top:1px}
+
+/* instructor mode */
+.inst{display:block}
+.inst-top{display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:2px 0 12px}
+.inst-top .n{font-size:13px; font-weight:800; color:var(--gold2)}
+.inst-top .hint{font-size:11px; color:var(--dim); margin-left:auto}
+.inst-grid{display:grid; gap:16px; grid-template-columns:1fr; align-items:start; padding-bottom:20px}
+.inst-media{border-radius:18px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow); background:#05070b; position:relative}
+.inst-media > img{width:100%; height:auto; aspect-ratio:16/9; object-fit:cover}
+.inst-q{font-size:clamp(18px,2.6vw,26px); font-weight:800; letter-spacing:-.02em; margin:6px 0 2px}
+.inst-cat{font-size:11px; font-weight:800; color:#8d95a8; letter-spacing:.02em; vertical-align:middle; border:1px solid var(--line2); border-radius:6px; padding:2px 7px; margin-left:6px}
+.inst-sub{font-size:12.5px; color:var(--dim); margin:0 0 12px}
+.inst-grid{margin-top:2px}
+.inst-answers{display:grid; gap:10px; grid-template-columns:1fr; }
+.inst-ans{display:flex; align-items:center; gap:12px; text-align:left; background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:16px 16px; font-size:clamp(15px,1.9vw,19px); font-weight:800; transition:.15s}
+.inst-ans:hover{border-color:rgba(255,255,255,.3)}
+.inst-ans .ltr{width:30px; height:30px; flex:0 0 auto; border-radius:8px; background:rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:var(--txt2)}
+.inst-ans.sel{border-color:rgba(139,125,250,.7); background:rgba(139,125,250,.12)}
+.inst-ans.sel .ltr{background:var(--violet); color:#100b2e}
+.inst-ans.right{border-color:rgba(58,211,127,.75); background:rgba(58,211,127,.16)}
+.inst-ans.right .ltr{background:var(--ok); color:#04170c}
+.inst-ans.wrong{border-color:rgba(255,94,109,.7); background:rgba(255,94,109,.13)}
+.inst-ans.wrong .ltr{background:var(--bad); color:#240307}
+.inst-ctl{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap}
+.inst-note{margin-top:12px; font-size:13px; color:var(--txt2); line-height:1.65; border-left:2px solid rgba(246,183,60,.5); padding-left:11px; min-height:1px}
+.inst-note b{color:#ffe0a1}
+.inst-end{text-align:center; padding:26px 10px}
+.inst-end h3{font-size:22px; margin:0 0 8px}
+.kbd{display:inline-block; font-family:"JetBrains Mono",monospace; font-size:10.5px; border:1px solid var(--line2); border-bottom-width:2px; border-radius:5px; padding:1px 5px; color:var(--txt2)}
+
+/* cheat sheet */
+.sheetgrid{display:grid; gap:16px; grid-template-columns:1fr; padding-bottom:26px}
+.combo{background:linear-gradient(170deg,var(--card2),#0e121a); border:1px solid var(--line); border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:10px}
+.combo-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.combo h3{margin:0; font-size:16.5px; font-weight:800; letter-spacing:-.02em}
+.tool{font-size:10px; font-weight:800; letter-spacing:.04em; padding:3px 8px; border-radius:6px; border:1px solid}
+.tool.cg{color:#9be7c4; border-color:rgba(58,211,127,.4); background:rgba(58,211,127,.1)}
+.tool.hf{color:#c9bfff; border-color:rgba(139,125,250,.45); background:rgba(139,125,250,.12)}
+.tool.el{color:#ffd08a; border-color:rgba(246,183,60,.4); background:rgba(246,183,60,.1)}
+.combo p{margin:0; font-size:12.5px; color:var(--txt2); line-height:1.6}
+.combo pre{margin:0; background:#080b11; border:1px solid var(--line); border-radius:12px; padding:11px 12px; overflow-x:auto; font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; line-height:1.65; color:#d8e3f5; white-space:pre-wrap; word-break:break-word}
+.combo pre b{color:#ffd9a0; font-weight:700}
+.combo .acts{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.combo .tip{font-size:11.5px; color:var(--dim); line-height:1.6}
+.combo .tip b{color:#ffd9a0}
+.steps{display:flex; flex-direction:column; gap:7px; margin:0; padding:0; list-style:none; counter-reset:s}
+.steps li{position:relative; padding-left:26px; font-size:12.5px; color:var(--txt2); line-height:1.55}
+.steps li::before{counter-increment:s; content:counter(s); position:absolute; left:0; top:1px; width:18px; height:18px; border-radius:50%; background:rgba(246,183,60,.16); border:1px solid rgba(246,183,60,.4); color:#ffdda0; font-size:10px; font-weight:800; display:flex; align-items:center; justify-content:center}
+.sheet-note{background:rgba(246,183,60,.07); border:1px solid rgba(246,183,60,.22); border-radius:14px; padding:13px 14px; font-size:12.5px; color:var(--txt2); line-height:1.65}
+.sheet-note b{color:#ffdda0}
+
+/* footer & nav */
+footer{padding:22px 0 calc(26px + var(--safe)); border-top:1px solid var(--line); margin-top:10px; color:var(--dim); font-size:12px}
+footer .frow{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+footer a{color:#cbb489; text-decoration:none; border-bottom:1px solid rgba(203,180,137,.35); padding-bottom:1px}
+footer .fbrand b{color:var(--txt2)}
+.tabbar{position:fixed; left:0; right:0; bottom:0; z-index:50; display:flex; justify-content:space-around; gap:2px;
+  padding:8px 6px calc(8px + var(--safe)); background:rgba(10,12,18,.92); border-top:1px solid var(--line);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px)}
+.tabbar button{flex:1; background:none; border:0; display:flex; flex-direction:column; align-items:center; gap:3px; padding:5px 2px; border-radius:11px; color:#79819a; font-size:10.5px; font-weight:800}
+.tabbar button b{font-size:17px; line-height:1; filter:grayscale(1) opacity(.75)}
+.tabbar button[aria-selected="true"]{color:#ffdda0; background:rgba(246,183,60,.1)}
+.tabbar button[aria-selected="true"] b{filter:none}
+main{padding-bottom:96px}
+#pane-quiz{padding-bottom:18px}
+
+/* toast */
+.toast{position:fixed; left:50%; bottom:calc(86px + var(--safe)); transform:translate(-50%,14px); z-index:99; background:#ffdca0; color:#241703; font-size:13px; font-weight:800; padding:10px 18px; border-radius:999px; box-shadow:0 12px 30px rgba(0,0,0,.4); opacity:0; pointer-events:none; transition:.25s}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+.toast.tiny{background:#dfe6f5}
+
+.hidden{display:none!important}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+
+/* ---------- responsive ---------- */
+body.view-quiz .hero p, body.view-quiz .hero-stats,
+body.view-sheet .hero p, body.view-sheet .hero-stats{display:none}
+body.view-quiz .hero, body.view-sheet .hero{padding:6px 0 12px}
+body.view-quiz .hero h1, body.view-sheet .hero h1{font-size:clamp(19px,2.4vw,26px); line-height:1.2}
+body.view-quiz .hero h1 br, body.view-sheet .hero h1 br{display:none}
+body.view-quiz .brandline, body.view-sheet .brandline{font-size:11.5px}
+@media (max-width:899px){
+  .inst-top .kbd{display:none}
+}
+@media (min-width:620px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .answers{grid-template-columns:1fr 1fr}
+  .modes{grid-template-columns:1fr 1fr}
+  .inst-answers{grid-template-columns:1fr 1fr}
+}
+@media (min-width:900px){
+  .wrap{padding:0 28px}
+  .tabs{display:flex}
+  .tabbar{display:none}
+  .hero{padding:14px 0 18px}
+  main{padding-bottom:12px}
+  .top{padding-top:26px}
+  .grid{grid-template-columns:repeat(3,1fr); gap:18px}
+  .modes{grid-template-columns:1.05fr .95fr}
+  .inst-grid{grid-template-columns:1.35fr .85fr; gap:22px}
+  .sheetgrid{grid-template-columns:1fr 1fr}
+  .qmedia{border-radius:18px}
+  .q-play{max-width:900px; margin:0 auto}
+}
+@media (min-width:1200px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brandline">
+      <span class="brandmark"><span class="dot"></span>한국AI콘텐츠연구소</span>
+      <span class="brandsep">·</span>
+      <span>AI강사 이도혜</span>
+      <span class="brandsep">·</span>
+      <span>수강생 체험용</span>
+    </div>
+    <div class="hero">
+      <div>
+        <h1>AI 이미지·영상·음성 <br><em>핵심 용어</em> 퀴즈</h1>
+        <p>ChatGPT 이미지, Higgsfield 영상, ElevenLabs 음성에 <b>똑같이 쓰이는 26개 용어</b>를 그림과 움직이는 데모로 익히고, 퀴즈로 확인하세요. 카드의 영어 키워드는 프롬프트에 그대로 복사해 쓸 수 있어요.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>26</b><span>핵심 용어</span></div>
+        <div class="stat"><b>16</b><span>모션 데모</span></div>
+        <div class="stat"><b>4</b><span>실전 프롬프트</span></div>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="화면 선택">
+      <button role="tab" data-tab="glossary" aria-selected="true">📚 용어 도감</button>
+      <button role="tab" data-tab="quiz" aria-selected="false">🎮 퀴즈 게임</button>
+      <button role="tab" data-tab="sheet" aria-selected="false">📋 프롬프트 치트시트</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ GLOSSARY ============ -->
+  <section id="pane-glossary" class="wrap" role="tabpanel" aria-label="용어 도감">
+    <div class="gtool">
+      <div class="gtool-in">
+        <label class="search"><span class="sr">용어 검색</span><input id="q" type="search" placeholder="용어 검색 — 예: 보케, pan, 립싱크" autocomplete="off"></label>
+        <div class="chips" id="cats" role="group" aria-label="카테고리">
+          <button class="chip" data-cat="all" aria-pressed="true">전체 <b>26</b></button>
+          <button class="chip" data-cat="shot" aria-pressed="false">구도·샷 <b>6</b></button>
+          <button class="chip" data-cat="light" aria-pressed="false">조명·화풍 <b>7</b></button>
+          <button class="chip" data-cat="camera" aria-pressed="false">카메라·영상 <b>8</b></button>
+          <button class="chip" data-cat="audio" aria-pressed="false">음성·오디오 <b>5</b></button>
+        </div>
+        <div class="progress-mini"><span id="pbLabel">학습 완료 0/26</span><span class="pbar"><i id="pbBar"></i></span></div>
+      </div>
+    </div>
+    <div id="grid" class="grid" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="pane-quiz" class="wrap hidden" role="tabpanel" aria-label="퀴즈 게임">
+    <div id="quizRoot"></div>
+  </section>
+
+  <!-- ============ CHEAT SHEET ============ -->
+  <section id="pane-sheet" class="wrap hidden" role="tabpanel" aria-label="실전 프롬프트 치트시트">
+    <div class="quizhead">
+      <div>
+        <h2>📋 실전 프롬프트 치트시트</h2>
+        <p>용어를 실제 프롬프트 문장으로 묶은 조합입니다. <b style="color:#ffdda0">복사</b>해서 그대로 붙여 넣고, 대괄호 안만 바꿔 쓰세요.</p>
+      </div>
+    </div>
+    <div class="sheetgrid" id="sheetGrid"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap frow">
+    <div class="fbrand">© 한국AI콘텐츠연구소 <b>이도혜</b> · 수강생 배포용 학습 카드</div>
+    <div>유튜브 <a href="https://www.youtube.com/@이도혜ai" target="_blank" rel="noopener">AI강사 이도혜 | 오늘 배워 바로 쓰는 AI</a></div>
+  </div>
+</footer>
+
+<nav class="tabbar" role="tablist" aria-label="화면 선택">
+  <button role="tab" data-tab="glossary" aria-selected="true"><b>📚</b>용어 도감</button>
+  <button role="tab" data-tab="quiz" aria-selected="false"><b>🎮</b>퀴즈</button>
+  <button role="tab" data-tab="sheet" aria-selected="false"><b>📋</b>치트시트</button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<style>
+.paced .seg i{flex:1 1 0; min-width:1.5px; max-width:8px; align-self:flex-end; border-radius:2px; background:linear-gradient(180deg,#ffd48a,#f6b73c); height:20%; animation:barPulse 1.1s ease-in-out infinite alternate}
+.paced .seg .gap{flex:0 0 20px; align-self:stretch}
+.demo .tag.live{background:rgba(255,94,109,.9); color:#fff}
+</style>
+<script>
+(function(){
+'use strict';
+
+/* ------------------------------------------------------------------ */
+/* 0. helpers                                                          */
+/* ------------------------------------------------------------------ */
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.prototype.slice.call(r.querySelectorAll(s));
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k, v){ try { localStorage.setItem(k, v); } catch(e){} },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} }
+};
+
+function shuffle(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+let toastTimer = null;
+function toast(msg, ok){
+  const el = $('#toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.toggle('tiny', ok === false);
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 1900);
+}
+
+/* copy: textarea + execCommand only (no clipboard API) */
+function copyText(text){
+  let ok = false;
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;width:1px;height:1px;padding:0;border:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+  } catch(e){ ok = false; }
+  toast(ok ? '프롬프트를 복사했어요 ✓' : '복사가 막혀 있어요 — 문구를 길게 눌러 선택하세요', ok);
+  return ok;
+}
+
+/* ------------------------------------------------------------------ */
+/* 1. data                                                             */
+/* ------------------------------------------------------------------ */
+const CATS = {
+  shot:   { label: '구도·샷',    cls: 'shot',   ask: '이 화면의 구도·샷 이름은?' },
+  light:  { label: '조명·화풍',  cls: 'light',  ask: '이 화면을 만든 조명·화풍은?' },
+  camera: { label: '카메라·영상', cls: 'camera', ask: '이 움직임을 부르는 카메라 용어는?' },
+  audio:  { label: '음성·오디오', cls: 'audio',  ask: '이 장면이 보여주는 음성 기술은?' }
+};
+
+const TERMS = [
+  /* ---- 구도 & 샷 ---- */
+  { id:'low-angle', cat:'shot', kr:'로우 앵글', en:'Low angle',
+    def:'카메라를 아래에 두고 위로 올려다보며 찍어요. 인물이 크고 강해 보이고, 하늘이 배경이 됩니다.',
+    prompt:"low angle shot, worm's-eye view, looking up at the subject, heroic scale",
+    media:{ t:'img', v:'low-angle.png' } },
+  { id:'high-angle', cat:'shot', kr:'하이 앵글', en:'High angle',
+    def:'위에서 아래로 내려다보는 구도예요. 인물이 작고 외로워 보여 공간의 넓이를 강조합니다.',
+    prompt:'high angle shot, viewed from above, bird\u2019s-eye perspective, small subject',
+    media:{ t:'img', v:'high-angle.png' } },
+  { id:'extreme-closeup', cat:'shot', kr:'익스트림 클로즈업', en:'Extreme close-up',
+    def:'눈동자·물방울처럼 아주 가까이 붙어 찍는 샷이에요. 감정과 디테일을 강하게 남깁니다.',
+    prompt:'extreme close-up, macro detail, eyes filling the frame, shallow focus',
+    media:{ t:'img', v:'extreme-closeup.png' } },
+  { id:'wide-shot', cat:'shot', kr:'와이드 샷', en:'Wide shot',
+    def:'인물과 배경을 함께 넓게 담아요. 어디에 있는지, 규모가 얼마나 큰지 보여 줍니다.',
+    prompt:'wide establishing shot, full body in a vast landscape, wide angle lens',
+    media:{ t:'img', v:'wide-shot.png' } },
+  { id:'pov', cat:'shot', kr:'1인칭 시점', en:'POV',
+    def:'인물의 눈으로 보는 화면이에요. 보는 사람이 그 자리에 서 있는 느낌을 줍니다.',
+    prompt:"first person POV shot, handheld, seen through the character\u2019s eyes",
+    media:{ t:'demo', v:'pov' } },
+  { id:'bokeh', cat:'shot', kr:'보케 · 얕은 심도', en:'Bokeh / shallow DOF',
+    def:'주인공만 선명하고 뒤 배경 불빛은 동그랗게 날아가요. 시선이 주인공에게 모입니다.',
+    prompt:'shallow depth of field, 85mm f1.4, creamy bokeh background',
+    media:{ t:'img', v:'bokeh.png' } },
+
+  /* ---- 조명 & 화풍 ---- */
+  { id:'golden-hour', cat:'light', kr:'골든아워', en:'Golden hour',
+    def:'해가 뜨거나 질 때의 따뜻한 노을빛이에요. 다정하고 영화 같은 분위기가 납니다.',
+    prompt:'golden hour, warm low sunlight, long shadows, hazy glow',
+    media:{ t:'img', v:'golden-hour.png' } },
+  { id:'rim-light', cat:'light', kr:'림 라이트', en:'Rim light',
+    def:'피사체 뒤에서 빛을 비춰 윤곽선만 밝게 살려요. 배경과 분리되고 드라마틱해집니다.',
+    prompt:'rim light, edge light, bright contour glow, dark background',
+    media:{ t:'img', v:'rim-light.png' } },
+  { id:'cinematic-lighting', cat:'light', kr:'시네마틱 라이팅', en:'Cinematic lighting',
+    def:'영화 한 장면처럼 대비·색보정·빛줄기를 설계한 조명이에요. 틸&오렌지가 대표적입니다.',
+    prompt:'cinematic lighting, teal and orange color grading, volumetric light, film still',
+    media:{ t:'img', v:'cinematic-lighting.png' } },
+  { id:'tilt-shift', cat:'light', kr:'틸트 시프트', en:'Tilt-shift / miniature',
+    def:'위에서 찍은 도시가 장난감처럼 작아 보이는 효과예요. 화면 위아래를 흐리게 만듭니다.',
+    prompt:'tilt-shift, miniature effect, toy city diorama, blurred top and bottom',
+    media:{ t:'img', v:'tilt-shift.png' } },
+  { id:'clay-3d', cat:'light', kr:'3D 클레이 스타일', en:'3D clay render',
+    def:'말랑한 점토로 만든 듯한 둥근 3D 스타일이에요. 광고·교육 영상에 잘 어울립니다.',
+    prompt:'3d clay render, pixar style, rounded soft shapes, pastel studio lighting',
+    media:{ t:'img', v:'clay-3d.png' } },
+  { id:'aspect', cat:'light', kr:'종횡비', en:'Aspect ratio',
+    def:'가로와 세로의 비율이에요. 유튜브는 16:9, 릴스·숏폼은 9:16, 피드는 1:1이 기본입니다.',
+    prompt:'16:9 landscape, 9:16 vertical, 1:1 square, --ar 16:9',
+    media:{ t:'demo', v:'aspect' } },
+  { id:'negative', cat:'light', kr:'네거티브 프롬프트', en:'Negative prompt',
+    def:'넣고 싶지 않은 것을 빼는 지시예요. 글자·워터마크·손가락 오류를 줄일 때 씁니다.',
+    prompt:'negative prompt: text, watermark, extra fingers, deformed, blurry',
+    media:{ t:'demo', v:'negative' } },
+
+  /* ---- 카메라 & 영상 ---- */
+  { id:'pan', cat:'camera', kr:'팬', en:'Pan',
+    def:'카메라를 제자리에 두고 좌우로 회전해요. 공간을 훑어 보여 줄 때 씁니다.',
+    prompt:'slow pan left to right, tripod, horizontal camera rotation',
+    media:{ t:'demo', v:'pan' } },
+  { id:'tilt', cat:'camera', kr:'틸트', en:'Tilt',
+    def:'카메라를 제자리에 두고 위아래로 회전해요. 바닥에서 하늘로 올려 보여 줄 때 씁니다.',
+    prompt:'tilt up from the ground to the sky, vertical camera rotation',
+    media:{ t:'demo', v:'tilt' } },
+  { id:'zoom', cat:'camera', kr:'줌 인 / 아웃', en:'Zoom',
+    def:'렌즈 초점거리를 바꿔 확대·축소해요. 카메라 본체는 움직이지 않습니다.',
+    prompt:'slow zoom in, push in with the lens, zoom out to reveal',
+    media:{ t:'demo', v:'zoom' } },
+  { id:'dolly', cat:'camera', kr:'돌리 · 트래킹', en:'Dolly / tracking',
+    def:'카메라가 피사체를 따라 함께 이동해요. 줌과 달리 배경의 원근이 살아납니다.',
+    prompt:'dolly in, tracking shot following the subject, camera moves with the subject',
+    media:{ t:'demo', v:'dolly' } },
+  { id:'orbit', cat:'camera', kr:'오르빗', en:'Orbit',
+    def:'피사체 주위를 빙글빙글 돌며 찍어요. 입체감과 \u2018돌아가는\u2019 느낌을 줍니다.',
+    prompt:'orbit shot, camera circles around the subject, 360 arc',
+    media:{ t:'demo', v:'orbit' } },
+  { id:'drone', cat:'camera', kr:'드론 · FPV 샷', en:'Drone / FPV',
+    def:'드론으로 넓게 내려다보거나, FPV처럼 빠르게 내려오며 찍어요. 속도감이 살아납니다.',
+    prompt:'drone shot, FPV dive, sweeping aerial, fast descent',
+    media:{ t:'demo', v:'drone' } },
+  { id:'i2v', cat:'camera', kr:'I2V (이미지→영상)', en:'Image-to-video',
+    def:'완성된 이미지 한 장을 첫 프레임으로 넣고 움직임을 만드는 방식이에요.',
+    prompt:'image to video, animate this image, subtle camera motion, 5 second clip',
+    media:{ t:'demo', v:'i2v' } },
+  { id:'fps', cat:'camera', kr:'FPS · 모션 블러', en:'FPS & motion blur',
+    def:'1초에 몇 장을 보여 주는지가 FPS예요. 낮으면 끊겨 보이고, 빠른 움직임엔 모션 블러를 넣습니다.',
+    prompt:'24fps, 60fps smooth motion, motion blur on fast movement',
+    media:{ t:'demo', v:'fps' } },
+
+  /* ---- 음성 & 오디오 ---- */
+  { id:'tts', cat:'audio', kr:'TTS', en:'Text-to-speech',
+    def:'글을 넣으면 사람 목소리로 읽어 줘요. 대본 그대로 내레이션을 만들 수 있습니다.',
+    prompt:'text to speech, natural korean narration, warm confident female voice',
+    media:{ t:'demo', v:'tts' } },
+  { id:'voice-clone', cat:'audio', kr:'보이스 클로닝', en:'Voice cloning',
+    def:'내 목소리 샘플을 학습시켜 같은 목소리로 말하게 해요. 30초 샘플이면 충분합니다.',
+    prompt:'voice cloning, 30 second reference sample, keep the same timbre and tone',
+    media:{ t:'demo', v:'clone' } },
+  { id:'lipsync', cat:'audio', kr:'립싱크', en:'Lip sync',
+    def:'입 모양을 소리에 맞춰 움직여요. 얼굴 사진과 음성만 있으면 말하는 영상이 됩니다.',
+    prompt:'lip sync, talking head, mouth matches the audio',
+    media:{ t:'demo', v:'lipsync' } },
+  { id:'sfx', cat:'audio', kr:'SFX (효과음)', en:'Sound effects',
+    def:'발소리·바람·폭발 같은 효과음을 만들어 넣어요. 장면의 무게가 달라집니다.',
+    prompt:'sound effect, whoosh transition, impact boom, ambient rain',
+    media:{ t:'demo', v:'sfx' } },
+  { id:'pacing', cat:'audio', kr:'페이싱 · 일시정지', en:'Pacing / pause',
+    def:'문장 사이 쉼과 말 속도를 조절해요. 쉼표 하나가 영상의 리듬을 바꿉니다.',
+    prompt:'pause 0.8 seconds between sentences, slower pacing, natural breath',
+    media:{ t:'demo', v:'pacing' } }
+];
+
+const BY_ID = {};
+TERMS.forEach(t => { BY_ID[t.id] = t; });
+
+/* ------------------------------------------------------------------ */
+/* 2. demo scenes                                                      */
+/* ------------------------------------------------------------------ */
+function skylineSVG(seed, count, hMin, hMax, wMin, wMax, color, win){
+  let sv = seed, x = -14, out = '';
+  const rnd = function(){ sv = (sv * 9301 + 49297) % 233280; return sv / 233280; };
+  for (let i = 0; i < count; i++){
+    const w = wMin + rnd() * (wMax - wMin);
+    const h = hMin + rnd() * (hMax - hMin);
+    const y = 200 - h;
+    out += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + color + '"/>';
+    if (win){
+      for (let wy = y + 6; wy < 196; wy += 10){
+        for (let wx = x + 3; wx < x + w - 2; wx += 8){
+          if (rnd() > 0.62){
+            out += '<rect x="' + wx.toFixed(1) + '" y="' + wy.toFixed(1) + '" width="2.6" height="3.4" fill="' + win + '" opacity="' + (0.22 + rnd() * 0.55).toFixed(2) + '"/>';
+          }
+        }
+      }
+    }
+    x += w + 1.5 + rnd() * 5;
+  }
+  return '<svg viewBox="0 0 420 200" preserveAspectRatio="none">' + out + '</svg>';
+}
+
+const HERO = '<svg viewBox="0 0 40 96"><circle cx="20" cy="11" r="7.4" fill="#08060f"/><path d="M20 19c6.4 0 9.6 4.6 9.6 11v17h-5.2l-1 34h-6.8l-1-34H10.4V30c0-6.4 3.2-11 9.6-11z" fill="#08060f"/></svg>';
+
+let bokehSeed = 0;
+function bokehFG(){
+  let out = '', s = 17;
+  for (let i = 0; i < 7; i++){
+    s = (s * 9301 + 49297) % 233280;
+    const r = s / 233280;
+    const size = 6 + r * 16;
+    const left = (i % 2 === 0) ? (2 + r * 18) : (72 + r * 20);
+    const top = 58 + r * 34;
+    out += '<i style="left:' + left.toFixed(1) + '%;top:' + top.toFixed(1) + '%;width:' + size.toFixed(1) + '%;aspect-ratio:1;opacity:' + (0.35 + r * 0.5).toFixed(2) + '"></i>';
+  }
+  return out;
+}
+
+function photoScene(img, fore){
+  return '<div class="photoscene">' +
+    '<img class="bg" src="assets/' + img + '" alt="">' +
+    (fore ? '<div class="fore"></div>' : '') +
+    '<div class="haze"></div><div class="vig"></div>' +
+  '</div>';
+}
+
+function landscapeScene(){
+  return '<div class="world">' +
+    '<div class="sky"></div>' +
+    '<div class="sun"></div>' +
+    '<div class="layer far"><div class="skyline">' + skylineSVG(11, 15, 52, 132, 9, 26, '#2a2144', 'rgba(255,206,142,.5)') + '</div></div>' +
+    '<div class="layer mid"><div class="skyline" style="bottom:26.5%;height:30%">' + skylineSVG(43, 12, 36, 104, 13, 30, '#171125', '#ffcf8a') + '</div></div>' +
+    '<div class="water"></div>' +
+    '<div class="hero">' + HERO + '</div>' +
+    '<div class="layer fg"><div class="bokehfg">' + bokehFG() + '</div></div>' +
+  '</div>';
+}
+
+function povScene(){
+  let dashes = '';
+  for (let i = 0; i < 7; i++){
+    dashes += '<i class="dash" style="animation-delay:' + (i * 0.314).toFixed(3) + 's"></i>';
+  }
+  return '<div class="povscene">' +
+    '<div class="hills"><svg viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0,90 L40,46 L78,66 L124,34 L170,64 L216,40 L262,68 L312,44 L356,64 L400,50 L400,90Z" fill="#2a1e38"/></svg></div>' +
+    '<div class="road"></div>' + dashes +
+    '<div class="pole l"></div><div class="pole r"></div>' +
+    '<div class="vg"></div>' +
+    '<div class="hint">POV · 내 눈으로 걷는 화면</div>' +
+  '</div>';
+}
+
+function aspectScene(){
+  return '<div class="aspectdemo">' +
+    '<div class="ar"><div class="box r169"></div><div class="lbl">16 : 9<small>유튜브·강의 영상</small></div></div>' +
+    '<div class="ar"><div class="box r916"></div><div class="lbl">9 : 16<small>릴스·숏폼</small></div></div>' +
+    '<div class="ar"><div class="box r11"></div><div class="lbl">1 : 1<small>피드·프로필</small></div></div>' +
+  '</div>';
+}
+
+function negativeScene(){
+  return '<div class="negdemo">' +
+    '<div class="col now"><h4>프롬프트 (넣을 것)</h4><code>a clay robot holding a brush, soft studio light</code>' +
+      '<div class="chipstrike" style="margin-top:6px"><span class="st keep">clay robot ✓</span></div></div>' +
+    '<div class="x">+</div>' +
+    '<div class="col no"><h4>네거티브 (뺄 것)</h4><code>negative prompt</code>' +
+      '<div class="chipstrike"><span class="st">text</span><span class="st">watermark</span><span class="st">extra fingers</span><span class="st">blurry</span></div></div>' +
+  '</div>';
+}
+
+function i2vScene(){
+  return '<div class="i2vdemo">' +
+    '<div class="half still"><img src="assets/golden-hour.png" alt=""><span class="lbl">입력 이미지 · 1프레임</span></div>' +
+    '<div class="half motion"><img src="assets/golden-hour.png" alt=""><span class="lbl">출력 영상 · 24fps</span><span class="fr">00:05</span>' +
+      '<div class="scrub"><i></i></div></div>' +
+    '<div class="mid-arrow">→</div>' +
+  '</div>';
+}
+
+function fpsScene(){
+  return '<div class="fpsdemo">' +
+    '<div class="row"><b>60fps</b><div class="lane"><i class="ball"></i></div></div>' +
+    '<div class="row"><b>8fps</b><div class="lane step"><i class="ball"></i></div></div>' +
+    '<div class="row"><b>+모션 블러</b><div class="lane blur"><i class="ball"></i></div></div>' +
+  '</div>';
+}
+
+function bars(n, seed){
+  let s = seed || 7, out = '';
+  for (let i = 0; i < n; i++){
+    s = (s * 9301 + 49297) % 233280;
+    const h = 16 + Math.round((s / 233280) * 76);
+    out += '<i style="height:' + h + '%;animation-delay:-' + ((i % 9) * 95) + 'ms"></i>';
+  }
+  return out;
+}
+
+function ttsScene(){
+  return '<div class="audiodemo">' +
+    '<div class="line"><span class="k">TTS</span>텍스트 → 사람 목소리</div>' +
+    '<div class="wave">' + bars(38, 12) + '</div>' +
+    '<div class="row2"><span class="dot"></span>한국어 내레이션 생성 중 · 00:07 / 00:30</div>' +
+  '</div>';
+}
+
+function cloneScene(){
+  return '<div class="audiodemo">' +
+    '<div class="cloneface"><span class="who"><span class="fp">◉</span>내 목소리 30초</span>' +
+      '<span class="badge2">같은 톤 · 같은 말투</span>' +
+      '<span class="who"><span class="fp">◉</span>복제된 목소리</span></div>' +
+    '<div class="wave">' + bars(34, 5) + '</div>' +
+    '<div class="wave alt">' + bars(34, 5) + '</div>' +
+  '</div>';
+}
+
+function lipsyncScene(){
+  return '<div class="audiodemo lipsync"><div class="body-row">' +
+    '<svg class="face" viewBox="0 0 100 100" aria-hidden="true">' +
+      '<circle cx="50" cy="50" r="33" fill="#1a2132" stroke="rgba(255,255,255,.18)"/>' +
+      '<circle cx="39" cy="43" r="3" fill="#d7e6ff"/><circle cx="61" cy="43" r="3" fill="#d7e6ff"/>' +
+      '<path d="M34 35 Q39 31 44 35" stroke="#8d95a8" stroke-width="1.6" fill="none"/>' +
+      '<path d="M56 35 Q61 31 66 35" stroke="#8d95a8" stroke-width="1.6" fill="none"/>' +
+      '<ellipse class="mouth" cx="50" cy="62" rx="10" ry="4" fill="#ffb4a0"/>' +
+    '</svg>' +
+    '<div style="flex:1;min-width:0"><div class="wave">' + bars(28, 21) + '</div>' +
+      '<div class="row2" style="margin-top:5px">입 모양이 소리에 맞춰 움직여요</div></div>' +
+  '</div></div>';
+}
+
+function sfxScene(){
+  return '<div class="audiodemo" style="justify-content:center"><div class="sfx">' +
+    '<div class="item"><div class="ring">➤</div><span class="nm">Whoosh</span></div>' +
+    '<div class="item"><div class="ring">✷</div><span class="nm">Boom</span></div>' +
+    '<div class="item"><div class="ring">♪</div><span class="nm">Ding</span></div>' +
+  '</div><div class="row2" style="justify-content:center">장면에 효과음 한 겹</div></div>';
+}
+
+function pacingScene(){
+  return '<div class="audiodemo" style="justify-content:center"><div class="paced">' +
+    '<div class="seg"><i style="height:70%"></i><i style="height:44%"></i><i style="height:86%"></i><i style="height:58%"></i>' +
+      '<span class="gap">0.6s</span>' +
+      '<i style="height:64%"></i><i style="height:92%"></i><i style="height:40%"></i><i style="height:76%"></i>' +
+      '<span class="gap">0.8s</span>' +
+      '<i style="height:54%"></i><i style="height:82%"></i><i style="height:46%"></i><i style="height:68%"></i>' +
+      '<div class="head"></div></div>' +
+    '<div class="labels"><span>문장 1</span><span style="margin-left:auto">쉼</span><span style="margin-left:auto">문장 2</span><span style="margin-left:auto">쉼</span><span style="margin-left:auto">문장 3</span></div>' +
+  '</div></div>';
+}
+
+const DEMOS = {
+  pan:      { tag: 'PAN ↔',      cap: '카메라 고정 · 좌우 회전',  html: function(){ return photoScene('golden-hour.png'); } },
+  tilt:     { tag: 'TILT ↕',     cap: '카메라 고정 · 상하 회전',  html: function(){ return photoScene('wide-shot.png'); } },
+  zoom:     { tag: 'ZOOM +',     cap: '렌즈로 확대 (몸은 고정)',  html: function(){ return photoScene('tilt-shift.png'); } },
+  dolly:    { tag: 'DOLLY →',    cap: '앞쪽이 더 크게 다가와요',  html: function(){ return photoScene('golden-hour.png', true); } },
+  orbit:    { tag: 'ORBIT ⟳',    cap: '피사체 주위를 회전',       html: landscapeScene },
+  drone:    { tag: 'DRONE ⤓',    cap: '공중에서 빠져나오며 상승', html: function(){ return photoScene('wide-shot.png'); } },
+  pov:      { tag: 'POV',        cap: '내가 걷는 시점',           html: povScene },
+  aspect:   { tag: 'RATIO',      cap: '같은 장면, 다른 비율',     html: aspectScene },
+  negative: { tag: 'NEGATIVE',   cap: '뺄 것을 지시',             html: negativeScene },
+  i2v:      { tag: 'I2V',        cap: '정지 이미지가 움직임',     html: i2vScene },
+  fps:      { tag: 'FPS',        cap: '프레임 수에 따른 부드러움', html: fpsScene },
+  tts:      { tag: 'TTS',        cap: '글 → 목소리',              html: ttsScene },
+  clone:    { tag: 'CLONE',      cap: '내 목소리 복제',           html: cloneScene },
+  lipsync:  { tag: 'LIP SYNC',   cap: '입 모양 = 소리',           html: lipsyncScene },
+  sfx:      { tag: 'SFX',        cap: '효과음 생성',              html: sfxScene },
+  pacing:   { tag: 'PACING',     cap: '쉼과 속도 조절',           html: pacingScene }
+};
+
+function demoHTML(kind){
+  const d = DEMOS[kind];
+  if (!d) return '';
+  return '<div class="demo" data-demo="' + kind + '">' +
+    '<div class="frame">' + d.html() + '</div>' +
+    '<div class="hud"></div>' +
+    '<span class="tag">' + esc(d.tag) + '</span>' +
+    '<span class="cap">' + esc(d.cap) + '</span>' +
+    '<button class="play" data-act="play" aria-label="모션 데모 재생 또는 일시정지">❚❚</button>' +
+  '</div>';
+}
+
+const io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    const d = en.target;
+    if (!en.isIntersecting){ d.classList.add('off'); }
+    else if (d.dataset.paused !== '1'){ d.classList.remove('off'); }
+  });
+}, { threshold: 0.08 }) : null;
+
+function observeDemos(root){
+  $$('.demo', root || document).forEach(function(d){
+    if (!d.dataset.observed){
+      d.dataset.observed = '1';
+      if (io) io.observe(d);
+    }
+  });
+}
+
+function toggleDemo(d){
+  if (!d) return;
+  const off = d.classList.toggle('off');
+  d.dataset.paused = off ? '1' : '0';
+  const b = $('.play', d);
+  if (b) b.textContent = off ? '▶' : '❚❚';
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. glossary                                                         */
+/* ------------------------------------------------------------------ */
+let filterCat = 'all';
+let filterText = '';
+
+function isLearned(id){ return store.get('amvq.learned.' + id) === '1'; }
+function learnedCount(){ return TERMS.filter(function(t){ return isLearned(t.id); }).length; }
+
+function updateProgress(){
+  const n = learnedCount(), total = TERMS.length;
+  const lbl = $('#pbLabel'), bar = $('#pbBar');
+  if (lbl) lbl.textContent = '학습 완료 ' + n + '/' + total;
+  if (bar) bar.style.width = Math.round(n / total * 100) + '%';
+}
+
+function cardHTML(t){
+  const c = CATS[t.cat];
+  const media = t.media.t === 'img'
+    ? '<img src="assets/' + t.media.v + '" alt="' + esc(t.kr) + ' 예시 이미지" loading="lazy" width="900" height="506">'
+    : demoHTML(t.media.v);
+  return '<article class="card" data-id="' + t.id + '">' +
+    '<div class="media">' + media + '</div>' +
+    '<div class="body">' +
+      '<div class="card-top"><span class="badge ' + c.cls + '">' + c.label + '</span>' +
+        '<label class="watched"><input type="checkbox" data-learn="' + t.id + '"' + (isLearned(t.id) ? ' checked' : '') + ' aria-label="' + esc(t.kr) + ' 학습 완료"><span>학습 완료</span></label></div>' +
+      '<h3>' + esc(t.kr) + '<span>' + esc(t.en) + '</span></h3>' +
+      '<p>' + esc(t.def) + '</p>' +
+      '<div class="prompt"><code>' + esc(t.prompt) + '</code>' +
+        '<button class="iconbtn" data-act="copy" data-copy-term="' + t.id + '" aria-label="' + esc(t.kr) + ' 프롬프트 복사">복사</button></div>' +
+    '</div>' +
+  '</article>';
+}
+
+function renderGrid(){
+  const grid = $('#grid');
+  if (!grid) return;
+  const q = filterText.trim().toLowerCase();
+  const list = TERMS.filter(function(t){
+    if (filterCat !== 'all' && t.cat !== filterCat) return false;
+    if (!q) return true;
+    return (t.kr + ' ' + t.en + ' ' + t.def + ' ' + t.prompt + ' ' + CATS[t.cat].label).toLowerCase().indexOf(q) !== -1;
+  });
+  grid.innerHTML = list.length
+    ? list.map(cardHTML).join('')
+    : '<div class="empty">검색 결과가 없어요. 다른 단어로 찾아보세요.<br><span style="font-size:12px">예: 로우, 보케, pan, 립싱크</span></div>';
+  observeDemos(grid);
+  updateProgress();
+}
+
+function setCat(cat){
+  filterCat = cat;
+  $$('#cats .chip').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.cat === cat)); });
+  renderGrid();
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. quiz                                                             */
+/* ------------------------------------------------------------------ */
+const Q = { mode: null, cat: 'all', qs: [], i: 0, score: 0, combo: 0, maxCombo: 0,
+            correct: 0, answered: false, chosen: null, wrong: [], selected: null,
+            revealed: false, finished: false };
+
+function bestScore(){ return parseInt(store.get('amvq.best') || '0', 10) || 0; }
+
+function choicesFor(t){
+  const same = shuffle(TERMS.filter(function(x){ return x.cat === t.cat && x.id !== t.id; }));
+  const other = shuffle(TERMS.filter(function(x){ return x.cat !== t.cat && x.id !== t.id; }));
+  const picks = same.slice(0, 3);
+  let k = 0;
+  while (picks.length < 3 && k < other.length){ picks.push(other[k++]); }
+  return shuffle([t].concat(picks));
+}
+
+function buildQuestions(pool, n){
+  return shuffle(pool).slice(0, Math.min(n, pool.length)).map(function(t){
+    return { t: t, choices: choicesFor(t) };
+  });
+}
+
+function mediaBig(t){
+  if (t.media.t === 'img'){
+    return '<img src="assets/' + t.media.v + '" alt="문제 이미지" width="900" height="506">';
+  }
+  return demoHTML(t.media.v);
+}
+
+function startA(cat){
+  Q.mode = 'a';
+  Q.cat = cat || 'all';
+  const pool = Q.cat === 'all' ? TERMS : TERMS.filter(function(t){ return t.cat === Q.cat; });
+  Q.qs = buildQuestions(pool, 10);
+  Q.i = 0; Q.score = 0; Q.combo = 0; Q.maxCombo = 0; Q.correct = 0;
+  Q.answered = false; Q.chosen = null; Q.wrong = []; Q.finished = false;
+  renderQuiz();
+  scrollTop();
+}
+
+function renderQuizHome(){
+  const root = $('#quizRoot');
+  const best = bestScore();
+  root.innerHTML =
+  '<div class="quizhead"><div><h2>🎮 체험 퀴즈 게임</h2>' +
+    '<p>그림과 모션 데모를 보고 용어를 맞히는 4지선다. 개인 도전과 수업 진행 모드가 있어요.</p></div>' +
+    '<div class="stat" style="min-width:auto"><b>' + (best || '—') + '</b><span>내 최고 점수</span></div></div>' +
+  '<div class="modes">' +
+    '<div class="mode"><h3>⚡ 개인 스피드 퀴즈 <span class="k">10문제</span></h3>' +
+      '<p>랜덤 10문제를 풀고 콤보 점수를 쌓아요. 틀리면 바로 해설이 나오고, 끝나면 오답만 모아 복습합니다.</p>' +
+      '<div class="catpick" role="group" aria-label="문제 범위">' +
+        '<button class="chip" data-qcat="all" aria-pressed="true">전체</button>' +
+        '<button class="chip" data-qcat="shot" aria-pressed="false">구도·샷</button>' +
+        '<button class="chip" data-qcat="light" aria-pressed="false">조명·화풍</button>' +
+        '<button class="chip" data-qcat="camera" aria-pressed="false">카메라·영상</button>' +
+        '<button class="chip" data-qcat="audio" aria-pressed="false">음성·오디오</button>' +
+      '</div>' +
+      '<div class="go"><span style="font-size:11.5px;color:var(--dim)">정답 100점 + 콤보 보너스</span>' +
+        '<button class="btn gold" data-act="start-a">퀴즈 시작 →</button></div>' +
+    '</div>' +
+    '<div class="mode b"><h3>🎤 수업 진행 모드 <span class="k">강사용</span></h3>' +
+      '<p>화면을 크게 띄워 수강생과 함께 풀어요. 보기를 눌러 표시만 하고, <b style="color:#ffe0a1">정답 공개</b>로 한 번에 확인합니다.</p>' +
+      '<ul><li>스페이스 = 정답 공개 / Enter = 다음 문제</li><li>1~4 = 보기 선택, → = 다음 문제</li><li>26문제 전체 랜덤</li></ul>' +
+      '<div class="go"><span style="font-size:11.5px;color:var(--dim)">프로젝터·큰 화면에 맞춰 크게 표시</span>' +
+        '<button class="btn violet" data-act="start-b">강사 모드 시작 →</button></div>' +
+    '</div>' +
+  '</div>';
+  stopDemos();
+}
+
+function renderAQuestion(){
+  const root = $('#quizRoot');
+  const item = Q.qs[Q.i];
+  const t = item.t;
+  const total = Q.qs.length;
+  const letters = ['A', 'B', 'C', 'D'];
+
+  const answers = item.choices.map(function(c, idx){
+    let cls = 'ans';
+    if (Q.answered){
+      if (c.id === t.id) cls += ' right';
+      else if (c.id === Q.chosen) cls += ' wrong';
+    }
+    return '<button class="' + cls + '" data-act="answer" data-id="' + c.id + '"' + (Q.answered ? ' disabled' : '') + '>' +
+      '<span class="ltr">' + letters[idx] + '</span><span>' + esc(c.kr) + '</span></button>';
+  }).join('');
+
+  let fb = '';
+  if (Q.answered){
+    const ok = Q.chosen === t.id;
+    const gained = ok ? Q.lastGain : 0;
+    fb = '<div class="fb ' + (ok ? 'ok' : 'no') + '">' +
+      '<div class="fbt">' + (ok ? '⭕ 정답!' : '❌ 아쉬워요') + (ok ? ' <span style="font-size:12px;font-weight:700;color:#8ee9b4">+' + gained + '점</span>' : '') + '</div>' +
+      '<p class="fbd"><b>' + esc(t.kr) + '</b> (' + esc(t.en) + ') — ' + esc(t.def) + '</p>' +
+      '<p class="fbd" style="margin-top:6px"><b>프롬프트 키워드</b> · ' + esc(t.prompt) + '</p>' +
+      '<div class="fbacts">' +
+        '<button class="btn ' + (ok ? 'gold' : 'ghost') + '" data-act="next-a">' + (Q.i + 1 >= total ? '결과 보기' : '다음 문제 →') + '</button>' +
+        '<button class="btn ghost" data-act="copy" data-copy-term="' + t.id + '">키워드 복사</button>' +
+      '</div></div>';
+  }
+
+  root.innerHTML = '<div class="q-play">' +
+    '<div class="qbar"><span class="num">' + (Q.i + 1) + ' / ' + total + '</span>' +
+      '<div class="track"><i style="width:' + Math.round((Q.i + (Q.answered ? 1 : 0)) / total * 100) + '%"></i></div>' +
+      '<span class="combo' + (Q.combo > 1 ? ' on' : '') + '">🔥 ' + Q.combo + ' 콤보</span>' +
+      '<span class="scorepill">' + Q.score + '점</span>' +
+      '<button class="qclose" data-act="quit" aria-label="퀴즈 그만두기">✕</button></div>' +
+    '<div class="qmedia">' + mediaBig(t) + '</div>' +
+    '<p class="qask">' + CATS[t.cat].ask + '<small>' + CATS[t.cat].label + ' · 그림이나 움직임을 보고 고르세요</small></p>' +
+    '<div class="answers">' + answers + '</div>' + fb +
+  '</div>';
+  observeDemos(root);
+}
+
+function renderAResult(){
+  const root = $('#quizRoot');
+  const total = Q.qs.length;
+  const acc = Math.round(Q.correct / total * 100);
+  const best = bestScore();
+  const isBest = Q.score > best;
+  if (isBest) store.set('amvq.best', String(Q.score));
+
+  const review = Q.wrong.length
+    ? '<div class="review"><h4>🔁 오답 복습 (' + Q.wrong.length + '개)</h4><ul>' +
+        Q.wrong.map(function(w){
+          return '<li><b>' + esc(w.t.kr) + '</b> <em>' + esc(w.t.en) + '</em>' + esc(w.t.def) +
+            '<em style="color:#98a0b3;margin-top:3px">프롬프트 · ' + esc(w.t.prompt) + '</em></li>';
+        }).join('') + '</ul></div>'
+    : '<div class="review" style="border-color:rgba(58,211,127,.4)"><h4 style="color:#8ee9b4">✨ 전부 정답!</h4><p style="margin:0;font-size:13px;color:var(--txt2)">오늘 배운 용어를 완벽하게 잡았어요. 강사 모드로 다른 문제도 확인해 보세요.</p></div>';
+
+  root.innerHTML = '<div class="result">' +
+    '<div class="big">' + Q.score + '</div>' +
+    '<div class="cap2">' + (isBest ? '🎉 내 최고 점수 갱신!' : '내 최고 점수 ' + Math.max(best, Q.score) + '점') + '</div>' +
+    '<div class="stats3">' +
+      '<div><b>' + Q.correct + '/' + total + '</b><span>정답</span></div>' +
+      '<div><b>' + acc + '%</b><span>정답률</span></div>' +
+      '<div><b>x' + Q.maxCombo + '</b><span>최고 콤보</span></div>' +
+    '</div>' +
+    review +
+    '<div class="qfoot" style="justify-content:center">' +
+      '<button class="btn gold" data-act="start-a">다시 도전</button>' +
+      '<button class="btn ghost" data-act="quit">모드 선택으로</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function renderInst(){
+  const root = $('#quizRoot');
+  const total = Q.qs.length;
+  if (Q.finished){
+    root.innerHTML = '<div class="inst-end">' +
+      '<h3>🎬 수업 진행 모드 · ' + total + '문제 완료</h3>' +
+      '<p style="color:var(--dim);font-size:13px">수강생들과 26개 용어를 한 바퀴 돌았습니다. 헷갈린 용어는 용어 도감에서 다시 보여 주세요.</p>' +
+      '<div class="qfoot" style="justify-content:center;margin-top:16px">' +
+        '<button class="btn violet" data-act="restart-b">처음부터 다시</button>' +
+        '<button class="btn ghost" data-act="quit">모드 선택으로</button></div>' +
+    '</div>';
+    return;
+  }
+  const item = Q.qs[Q.i];
+  const t = item.t;
+  const letters = ['A', 'B', 'C', 'D'];
+  const answers = item.choices.map(function(c, idx){
+    let cls = 'inst-ans';
+    if (Q.revealed){
+      if (c.id === t.id) cls += ' right';
+      else if (c.id === Q.selected) cls += ' wrong';
+    } else if (c.id === Q.selected){
+      cls += ' sel';
+    }
+    return '<button class="' + cls + '" data-act="select" data-id="' + c.id + '">' +
+      '<span class="ltr">' + letters[idx] + '</span><span>' + esc(c.kr) + '</span></button>';
+  }).join('');
+
+  const note = Q.revealed
+    ? '<div class="inst-note"><b>' + esc(t.kr) + '</b> (' + esc(t.en) + ') — ' + esc(t.def) +
+      '<div style="margin-top:6px;font-family:\'JetBrains Mono\',monospace;font-size:11px;color:#ffd9a0">' + esc(t.prompt) + '</div>' +
+      '<div style="margin-top:8px"><button class="iconbtn" data-act="copy" data-copy-term="' + t.id + '">키워드 복사</button></div></div>'
+    : '<div class="inst-note" style="border-color:rgba(255,255,255,.12);color:var(--dim)">수강생에게 먼저 물어본 뒤 <b>정답 공개</b>를 눌러 주세요. 보기를 눌러 두면 선택 표시만 됩니다.</div>';
+
+  root.innerHTML = '<div class="inst">' +
+    '<div class="inst-top"><span class="n">문제 ' + (Q.i + 1) + ' / ' + total + '</span>' +
+      '<span class="kbd">1~4 선택</span><span class="kbd">Space 정답</span><span class="kbd">→ 다음</span>' +
+      '<button class="btn ghost" style="margin-left:auto;padding:7px 11px;font-size:12px" data-act="quit">나가기</button></div>' +
+    '<p class="inst-q">' + CATS[t.cat].ask + ' <span class="inst-cat">' + CATS[t.cat].label + '</span></p>' +
+    '<p class="inst-sub">먼저 수강생에게 구두로 물어보세요</p>' +
+    '<div class="inst-grid">' +
+      '<div><div class="inst-media">' + mediaBig(t) + '</div></div>' +
+      '<div><div class="inst-answers">' + answers + '</div>' +
+        '<div class="inst-ctl">' +
+          '<button class="btn gold" data-act="reveal" style="flex:1"' + (Q.revealed ? ' disabled' : '') + '>정답 공개</button>' +
+          '<button class="btn ghost" data-act="next-b" style="flex:1">' + (Q.i + 1 >= total ? '마치기' : '다음 문제 →') + '</button>' +
+        '</div>' + note + '</div>' +
+    '</div></div>';
+  observeDemos(root);
+}
+
+function renderQuiz(){
+  if (!Q.mode){ renderQuizHome(); return; }
+  if (Q.mode === 'a'){ Q.finished ? renderAResult() : renderAQuestion(); return; }
+  renderInst();
+}
+
+function stopDemos(){
+  $$('.demo').forEach(function(d){ d.classList.add('off'); });
+}
+
+function scrollTop(){
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(e){ window.scrollTo(0, 0); }
+}
+
+/* quiz actions */
+function answerA(id){
+  if (Q.answered) return;
+  const item = Q.qs[Q.i];
+  const t = item.t;
+  Q.answered = true;
+  Q.chosen = id;
+  if (id === t.id){
+    Q.correct++;
+    Q.combo++;
+    Q.maxCombo = Math.max(Q.maxCombo, Q.combo);
+    Q.lastGain = 100 + Math.min(200, (Q.combo - 1) * 20);
+    Q.score += Q.lastGain;
+  } else {
+    Q.combo = 0;
+    Q.lastGain = 0;
+    Q.wrong.push({ t: t, picked: id });
+  }
+  renderAQuestion();
+  const fb = document.querySelector('.fb');
+  if (fb) { try { fb.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch(e){} }
+}
+
+function nextA(){
+  if (!Q.answered) return;
+  if (Q.i + 1 >= Q.qs.length){ Q.finished = true; renderQuiz(); scrollTop(); return; }
+  Q.i++; Q.answered = false; Q.chosen = null;
+  renderAQuestion(); scrollTop();
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. cheat sheet                                                      */
+/* ------------------------------------------------------------------ */
+const SHEETS = [
+  { title: 'ChatGPT 이미지 — 영화 같은 인물 포스터', tool: 'ChatGPT 이미지', cls: 'cg',
+    desc: '구도·조명·화풍 용어를 한 문장에 묶은 기본형. 16:9는 유튜브·강의, 9:16은 릴스용으로 바꿔 쓰세요.',
+    prompt: 'Cinematic poster of [a female AI instructor standing on a rooftop at dusk], low angle shot looking up at her, wide shot with the city skyline behind, golden hour backlight with a warm rim light on her hair, shallow depth of field with creamy bokeh city lights, teal and orange cinematic lighting, 16:9, ultra detailed, photorealistic\n\nnegative prompt: text, watermark, logo, extra fingers, deformed hands, blurry, low quality',
+    tip: '마지막 줄이 <b>네거티브 프롬프트</b>입니다. 글자·손가락이 자꾸 생기면 여기에 넣으세요. 비율은 마지막에 <b>9:16</b>처럼 숫자로 못 박습니다.' },
+  { title: 'Higgsfield 영상 — 이미지 한 장을 5초 무빙으로', tool: 'Higgsfield', cls: 'hf',
+    desc: 'I2V로 첫 프레임을 고정하고 카메라 무빙만 지시하는 조합. 무빙은 한 문장에 하나만 넣어야 말을 잘 듣습니다.',
+    prompt: 'Animate this image into a 5 second cinematic clip.\nCamera: slow dolly in with a slight orbit around the subject, 24fps, motion blur on fast movement.\nSubject: [the woman slowly turns her head and looks at the camera].\nLighting: golden hour, warm rim light, soft haze.\nKeep the face consistent. Aspect ratio 16:9. No text, no watermark.',
+    tip: '<b>줌</b>과 <b>돌리</b>는 느낌이 다릅니다. 배경의 원근이 살아나는 쪽은 돌리·트래킹이에요. <b>오르빗</b>은 피사체가 중심에 있을 때 가장 예쁩니다.' },
+  { title: 'ElevenLabs 음성 — 30초 내레이션 + 립싱크', tool: 'ElevenLabs', cls: 'el',
+    desc: 'TTS 대본에 쉼을 직접 적으면 페이싱이 안정됩니다. 만든 음성은 얼굴 사진과 함께 립싱크에 넣으세요.',
+    prompt: '[한국어 대본]\n안녕하세요, AI강사 이도혜입니다. (0.6초 쉼)\n오늘은 이미지 한 장으로 5초 영상을 만드는 법을 배웁니다. (0.8초 쉼)\n먼저 구도와 조명을 정하고, 그다음 카메라 무빙을 하나만 고르세요.\n\n[Voice settings]\nWarm, confident Korean female voice. Natural pacing. Pause 0.6-0.8s between sentences. No background music. No reverb.',
+    tip: '<b>보이스 클로닝</b>은 30초 샘플이면 충분합니다. 대본의 <b>(쉼)</b> 표시가 <b>페이싱</b>을 잡아 주고, <b>립싱크</b>는 정면 얼굴 사진일수록 정확합니다.' },
+  { title: '15초 숏폼 3단 콤보 — 이미지 → 영상 → 음성', tool: '3단 콤보', cls: 'hf',
+    desc: '한 장면을 15초 숏폼으로 만드는 순서. 각 단계에서 오늘 배운 용어를 하나씩만 씁니다.',
+    steps: [
+      '이미지: <b>9:16</b> 세로로 원하는 장면을 만든다 (구도 + 조명 + 화풍 지정)',
+      '영상: <b>I2V</b>로 5초 클립 3개 — 줌인 / 오르빗 / 드론으로 다르게',
+      '음성: <b>TTS</b> 내레이션 + <b>SFX</b> 한 겹, 필요하면 <b>립싱크</b> 클로즈업',
+      '편집: 24fps 타임라인, 전환에 <b>모션 블러</b>, 마지막에 로고·자막'
+    ],
+    prompt: '제작 순서\n1) 이미지 9:16 — low angle + golden hour + cinematic lighting\n2) 영상 I2V 5초 × 3 — zoom in / orbit / drone dive, 24fps\n3) 음성 TTS 내레이션 30초 + whoosh SFX, 립싱크 클로즈업 1컷\n4) 편집 24fps, 전환에 모션 블러, 자막·로고는 마지막에',
+    tip: '처음부터 완벽하게 만들려 하지 말고, <b>한 장면·한 무빙·한 목소리</b>로 15초를 먼저 완성해 보세요. 수강생 과제로도 좋습니다.' }
+];
+
+function renderSheet(){
+  const root = $('#sheetGrid');
+  if (!root) return;
+  root.innerHTML = SHEETS.map(function(s, idx){
+    const steps = s.steps
+      ? '<ol class="steps">' + s.steps.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>'
+      : '';
+    return '<article class="combo">' +
+      '<div class="combo-top"><h3>' + esc(s.title) + '</h3><span class="tool ' + s.cls + '">' + esc(s.tool) + '</span></div>' +
+      '<p>' + esc(s.desc) + '</p>' + steps +
+      '<pre>' + esc(s.prompt) + '</pre>' +
+      '<div class="acts"><button class="btn gold" style="padding:9px 14px;font-size:13px" data-act="copy-sheet" data-sheet="' + idx + '">프롬프트 복사</button>' +
+        '<span class="tip">' + s.tip + '</span></div>' +
+    '</article>';
+  }).join('') +
+  '<div class="sheet-note" style="grid-column:1/-1"><b>강사 팁</b> — 프롬프트는 영어 키워드가 가장 잘 먹습니다. 순서는 늘 <b>장면(무엇을) → 구도·샷 → 조명·화풍 → 비율·금지어</b>. 대괄호 [ ] 안만 바꿔 쓰면 같은 양식으로 계속 만들 수 있어요.</div>';
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. tabs & events                                                    */
+/* ------------------------------------------------------------------ */
+let activeTab = 'glossary';
+
+function setTab(name){
+  activeTab = name;
+  $$('[data-tab]').forEach(function(b){ b.setAttribute('aria-selected', String(b.dataset.tab === name)); });
+  ['glossary', 'quiz', 'sheet'].forEach(function(n){
+    const pane = $('#pane-' + n);
+    if (pane) pane.classList.toggle('hidden', n !== name);
+    document.body.classList.toggle('view-' + n, n === name);
+  });
+  if (name === 'quiz'){
+    if (!Q.mode) renderQuizHome();
+    else renderQuiz();
+  }
+  if (name === 'glossary'){ observeDemos(document); }
+}
+
+document.addEventListener('click', function(e){
+  const tabBtn = e.target.closest('[data-tab]');
+  if (tabBtn){ setTab(tabBtn.dataset.tab); scrollTop(); return; }
+
+  const play = e.target.closest('[data-act="play"]');
+  if (play){ const d = play.closest('.demo'); toggleDemo(d); return; }
+
+  const catBtn = e.target.closest('#cats .chip');
+  if (catBtn){ setCat(catBtn.dataset.cat); return; }
+
+  const qcat = e.target.closest('[data-qcat]');
+  if (qcat){
+    Q.cat = qcat.dataset.qcat;
+    $$('[data-qcat]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.qcat === Q.cat)); });
+    return;
+  }
+
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act;
+
+  if (act === 'copy'){
+    const t = BY_ID[el.dataset.copyTerm];
+    if (t) copyText(t.prompt);
+    return;
+  }
+  if (act === 'copy-sheet'){
+    const s = SHEETS[parseInt(el.dataset.sheet, 10)];
+    if (s) copyText(s.prompt);
+    return;
+  }
+  if (act === 'start-a'){ startA(Q.cat); return; }
+  if (act === 'start-b'){ startInst(); scrollTop(); return; }
+  if (act === 'answer'){ answerA(el.dataset.id); return; }
+  if (act === 'next-a'){ nextA(); return; }
+  if (act === 'quit'){ Q.mode = null; Q.finished = false; renderQuizHome(); scrollTop(); return; }
+  if (act === 'select'){
+    if (Q.revealed) return;
+    Q.selected = el.dataset.id;
+    renderInst();
+    return;
+  }
+  if (act === 'reveal'){
+    if (Q.revealed) return;
+    Q.revealed = true;
+    renderInst();
+    return;
+  }
+  if (act === 'next-b'){
+    if (Q.i + 1 >= Q.qs.length){ Q.finished = true; }
+    else { Q.i++; Q.selected = null; Q.revealed = false; }
+    renderQuiz(); scrollTop();
+    return;
+  }
+  if (act === 'restart-b'){ startInst(); scrollTop(); return; }
+});
+
+function startInst(){
+  Q.mode = 'inst';
+  Q.qs = buildQuestions(TERMS, 26);
+  Q.i = 0; Q.selected = null; Q.revealed = false; Q.finished = false;
+  renderQuiz();
+}
+
+$('#q') && $('#q').addEventListener('input', function(e){
+  filterText = e.target.value;
+  renderGrid();
+});
+
+document.addEventListener('change', function(e){
+  const cb = e.target.closest('[data-learn]');
+  if (!cb) return;
+  const id = cb.dataset.learn;
+  if (cb.checked) store.set('amvq.learned.' + id, '1');
+  else store.del('amvq.learned.' + id);
+  updateProgress();
+  if (cb.checked) toast('학습 완료로 표시했어요 ✓', true);
+});
+
+document.addEventListener('keydown', function(e){
+  if (!Q.mode || Q.mode !== 'inst') return;
+  const pane = $('#pane-quiz');
+  if (!pane || pane.classList.contains('hidden')) return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (Q.finished) return;
+
+  if (e.key >= '1' && e.key <= '4'){
+    if (Q.revealed) return;
+    const item = Q.qs[Q.i];
+    const idx = parseInt(e.key, 10) - 1;
+    if (item && item.choices[idx]){ Q.selected = item.choices[idx].id; renderInst(); }
+    e.preventDefault();
+    return;
+  }
+  if (e.key === ' ' || e.key === 'Enter'){
+    e.preventDefault();
+    if (!Q.revealed){ Q.revealed = true; renderInst(); }
+    else {
+      if (Q.i + 1 >= Q.qs.length) Q.finished = true;
+      else { Q.i++; Q.selected = null; Q.revealed = false; }
+      renderQuiz(); scrollTop();
+    }
+    return;
+  }
+  if (e.key === 'ArrowRight'){
+    e.preventDefault();
+    if (Q.i + 1 >= Q.qs.length) Q.finished = true;
+    else { Q.i++; Q.selected = null; Q.revealed = false; }
+    renderQuiz(); scrollTop();
+  }
+});
+
+/* ------------------------------------------------------------------ */
+/* 7. boot                                                             */
+/* ------------------------------------------------------------------ */
+renderGrid();
+renderSheet();
+setTab('glossary');
+updateProgress();
+})();
+</script>
+
+</body>
+</html>
