@@ -1737,6 +1737,7 @@ const Sound = (function(){
   function play(kind){
     if (!kind) return;
     if (curKind === kind){ stop(); return; }
+    if (!canSpeak && !audio()){ toast('이 기기에서는 소리가 재생되지 않아요', false); return; }
     stop();
     const my = ++token;
     curKind = kind;
@@ -1748,6 +1749,7 @@ const Sound = (function(){
       paint(kind, false); liveRestore(kind); curKind = null;
     };
     if (kind === 'sfx'){ sfx(done); return; }
+    if (!audio() && !canSpeak){ done(); return; }
     speak(kind, done);
   }
 
